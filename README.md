@@ -1,6 +1,11 @@
 # thinam
 Daily intelligence app | Life Log | Predictive Recommendation Engine
 
+
+## Docs
+Documents will be updated after the draft MVP version. Till then draw on note book.
+
+## Technical instructions
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
