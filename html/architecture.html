@@ -6,8 +6,6 @@
   <title>Thinam | System Architecture & Technical Specification</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
@@ -20,6 +18,22 @@
     });
   </script>
   <style>
+    :root {
+      --bg-app: #FAFAF7;
+      --border-light: #EBEBE6;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --purple-main: #5B4BD8;
+      --purple-light: #F0EEFF;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--bg-app); color: var(--text-dark); line-height: 1.5; }
+
     .arch-container {
       max-width: 1080px;
       margin: 0 auto;
@@ -211,7 +225,11 @@
     <div class="brand">
       <h1 class="brand-title" style="font-size: 1.2rem;">Thinam System Architecture</h1>
     </div>
-    <a href="index.html" class="back-link">← Back to Live Prototype</a>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="backend-design.html" style="color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 0.88rem; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">⚡ Backend Specs</a>
+      <a href="frontend-design.html" style="color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 0.88rem; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">🎨 Frontend Specs</a>
+      <a href="thinam-mock.html" class="back-link" style="background: var(--purple-main); color: white; padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">← Live App Prototype</a>
+    </div>
   </div>
 
   <div class="arch-container">

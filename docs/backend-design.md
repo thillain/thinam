@@ -110,6 +110,57 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
+### 2.5 3-Pillar Shift Recommendations API
+```http
+POST /api/v1/recommendations/shift
+Content-Type: application/json
+Authorization: Bearer <JWT_TOKEN>
+```
+**Request Body**:
+```json
+{
+  "log_entry_id": "e89b4f2c-7b2a-4a2e-b6a8-2c9e8d4f1001",
+  "raw_content": "I feel completely overwhelmed — rent is due, my sleep has been broken all week and I can't focus on anything."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "shift_session_id": "ss_9d2b4f7c-1e3a-44b2-bfa1-9c3d7e6f2002",
+  "extracted_context": {
+    "mood": "overwhelmed",
+    "domain": "financial",
+    "intensity": 8
+  },
+  "synthesis_narrative": "You're carrying a heavy load right now — financial pressure and sleep deprivation are co-occurring stressors. These resources were chosen to physically slow your nervous system first, then reframe your control before taking one concrete financial step.",
+  "pillars": {
+    "auditory": {
+      "pillar": "🎵 Auditory Shift",
+      "cognitive_effect": "Delta Wave / Stress Reduction",
+      "title": "528Hz Deep Healing Frequency",
+      "description": "Binaural delta wave ambient track clinically associated with reduced cortisol. Best with headphones.",
+      "resource_url": "https://open.spotify.com/track/example_delta_wave"
+    },
+    "cognitive": {
+      "pillar": "💡 Cognitive Shift",
+      "framing": "Stoic Resilience / Epictetus",
+      "title": "The Dichotomy of Control",
+      "description": "'Make the best use of what is in your power, and take the rest as it happens.' — Epictetus. Financial storms are external. Your response is internal and always yours."
+    },
+    "actionable": {
+      "pillar": "🛠 Actionable Shift",
+      "type": "5-Minute Financial Audit",
+      "title": "Cancel One Unused Subscription Today",
+      "description": "Open your bank app right now. Find one subscription you haven't used this month. Cancel it. Micro-wins against financial fog restore your sense of agency.",
+      "estimated_time": "5 minutes"
+    }
+  }
+}
+```
+
+---
+
 ## 3. AI Service Engine Prompts
 
 ### 3.1 Domain Categorization Prompt Template
@@ -151,4 +202,53 @@ Generate:
 4. Critical Blockers (if any detected).
 
 Return valid JSON.
+```
+
+---
+
+### 3.3 Mood & Domain Extraction Prompt Template (Structured Output)
+```handlebars
+You are Thinam's Empathetic State Analyzer.
+A user has submitted the following personal log entry.
+
+Input: "{{RAW_CONTENT}}"
+
+Extract precisely:
+1. Core Mood: Exactly one of ['overwhelmed', 'anxious', 'exhausted', 'frustrated', 'proud', 'calm', 'hopeful', 'sad']
+2. Problem Domain: Exactly one of ['financial', 'sleep', 'time_management', 'relationship', 'health', 'work', 'emotion']
+3. Intensity Score: Integer from 1 (mild) to 10 (crisis-level)
+
+Return valid JSON only:
+{
+  "mood": "string",
+  "domain": "string",
+  "intensity": number
+}
+```
+
+---
+
+### 3.4 3-Pillar Shift Synthesis Prompt Template
+```handlebars
+You are Thinam's Empathetic Companion and Shift Architect.
+
+User State:
+- Mood: {{MOOD}}
+- Domain: {{DOMAIN}}
+- Intensity: {{INTENSITY}} / 10
+
+Matched Resources (from vector similarity search):
+- Auditory: {{AUDITORY_RESOURCE}}
+- Cognitive: {{COGNITIVE_RESOURCE}}
+- Actionable: {{ACTIONABLE_RESOURCE}}
+
+Generate a personalized synthesis narrative (2-3 sentences max) explaining:
+1. Why this specific combination was chosen for the user's exact state.
+2. The physiological or psychological mechanism behind the recommendation.
+3. Use empathetic, grounding language — not generic motivation.
+
+Return valid JSON:
+{
+  "synthesis_narrative": "string"
+}
 ```
