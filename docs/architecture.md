@@ -91,6 +91,31 @@ erDiagram
         text_array tags
         timestamp created_at
     }
+
+    CURATED_RECOMMENDATION_RESOURCES {
+        uuid id PK
+        string pillar
+        string domain_tag
+        string mood_tag
+        string cognitive_effect
+        text title
+        text description
+        text resource_url
+        vector embedding
+        timestamp created_at
+    }
+
+    SHIFT_SESSIONS {
+        uuid id PK
+        uuid user_id FK
+        uuid log_entry_id FK
+        string extracted_mood
+        string extracted_domain
+        int intensity_score
+        jsonb pillar_recommendations
+        text synthesis_narrative
+        timestamp created_at
+    }
 ```
 
 ### 3.2 SQL DDL Specification
@@ -117,6 +142,37 @@ CREATE TABLE log_entries (
     sentiment VARCHAR(50),          -- 'positive', 'neutral', 'reflective', 'anxious'
     ai_summary TEXT,                -- High-level 1-sentence summary
     tags TEXT[],                    -- Array of string tags
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Curated Recommendation Resources Table (3-Pillar Vector Library)
+CREATE TABLE curated_recommendation_resources (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    pillar VARCHAR(50) NOT NULL,         -- 'auditory', 'cognitive', 'actionable'
+    domain_tag VARCHAR(50) NOT NULL,     -- 'financial', 'sleep', 'time_management', 'emotion'
+    mood_tag VARCHAR(100),               -- 'overwhelmed', 'anxious', 'exhausted', 'proud'
+    cognitive_effect VARCHAR(100),       -- 'focus', 'delta_wave', 'cathartic', 'grounding'
+    title TEXT NOT NULL,                 -- Song title, quote headline, or action title
+    description TEXT,                    -- Full quote text, song description, or micro-action detail
+    resource_url TEXT,                   -- Spotify URI, YouTube link, or external resource
+    embedding vector(1536),             -- Semantic embedding for similarity search
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create composite index for fast pillar + domain vector queries
+CREATE INDEX idx_crr_pillar_domain ON curated_recommendation_resources (pillar, domain_tag);
+CREATE INDEX idx_crr_embedding ON curated_recommendation_resources USING ivfflat (embedding vector_cosine_ops);
+
+-- Shift Sessions Table (tracks per-entry 3-Pillar recommendation runs)
+CREATE TABLE shift_sessions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    log_entry_id UUID REFERENCES log_entries(id) ON DELETE CASCADE,
+    extracted_mood VARCHAR(100) NOT NULL,    -- e.g. 'anxious', 'overwhelmed'
+    extracted_domain VARCHAR(100) NOT NULL,  -- e.g. 'financial', 'sleep'
+    intensity_score INT CHECK (intensity_score BETWEEN 1 AND 10),
+    pillar_recommendations JSONB,           -- Stores all 3 pillar outputs as structured JSON
+    synthesis_narrative TEXT,               -- LLM-generated "why these were chosen" narrative
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 ```
