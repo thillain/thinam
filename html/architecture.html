@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thinam | System Architecture & Technical Specification</title>
+  <title>Thinam | MVP System Architecture</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      mermaid.initialize({
-        startOnLoad: true,
-        theme: 'dark',
-        fontFamily: 'Fira Code, monospace',
-        securityLevel: 'loose'
-      });
-    });
-  </script>
   <style>
+    :root {
+      --border-light: #e5e7eb;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --purple-main: #6366f1;
+      --radius-card: 12px;
+      --shadow-subtle: 0 4px 6px -1px rgba(0,0,0,0.05);
+      --font-sans: 'Inter', sans-serif;
+    }
+    
+    body { font-family: var(--font-sans); background: #f9fafb; display: block; padding: 0; margin: 0; }
+
     .arch-container {
       max-width: 1080px;
       margin: 0 auto;
@@ -47,47 +48,6 @@
       color: var(--text-muted);
     }
 
-    .arch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .tier-card {
-      background: white;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-card);
-      padding: 1.25rem;
-      box-shadow: var(--shadow-subtle);
-    }
-
-    .tier-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-pill);
-      margin-bottom: 0.75rem;
-    }
-
-    .tier-personal { background: #ECFDF5; color: #059669; }
-    .tier-enterprise { background: #F5F3FF; color: #7C3AED; }
-    .tier-social { background: #EFF6FF; color: #2563EB; }
-
-    .tier-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .tier-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
     /* Diagram Box */
     .diagram-card {
       background: #1E1E2E;
@@ -97,6 +57,7 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.12);
       border: 1px solid #313244;
       overflow-x: auto;
+      margin-bottom: 2rem;
     }
 
     .diagram-title {
@@ -112,12 +73,6 @@
       gap: 0.5rem;
     }
 
-    .mermaid {
-      background: transparent;
-      display: flex;
-      justify-content: center;
-    }
-
     /* Code Blocks */
     .code-block {
       background: #181825;
@@ -129,49 +84,13 @@
       overflow-x: auto;
       line-height: 1.6;
       border: 1px solid #313244;
+      margin-bottom: 2rem;
     }
 
     .sql-keyword { color: #F38BA8; font-weight: 600; }
     .sql-type { color: #89B4FA; }
     .sql-string { color: #A6E3A1; }
     .sql-comment { color: #6C7086; font-style: italic; }
-
-    .pipeline-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      background: white;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .step-number {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--purple-light);
-      color: var(--purple-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    .step-content h5 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 0.2rem;
-    }
-
-    .step-content p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
 
     .nav-bar-top {
       display: flex;
@@ -198,18 +117,14 @@
       align-items: center;
       gap: 0.5rem;
     }
-
-    @media (max-width: 800px) {
-      .arch-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
-<body style="display: block; padding: 0;">
+<body>
 
   <!-- Navigation Bar -->
   <div class="nav-bar-top">
     <div class="brand">
-      <h1 class="brand-title" style="font-size: 1.2rem;">Thinam System Architecture</h1>
+      <h1 class="brand-title" style="font-size: 1.2rem; margin: 0; color: var(--text-dark);">Thinam MVP Architecture</h1>
     </div>
     <a href="index.html" class="back-link">← Back to Live Prototype</a>
   </div>
@@ -218,238 +133,115 @@
 
     <!-- Header -->
     <header class="arch-header">
-      <h1 class="arch-title">Thinam Visual System Architecture</h1>
-      <p class="arch-subtitle">Comprehensive Technical Specification with Interactive Mermaid Flowcharts, Sequence Diagrams, ERD Models & Deployment Topologies</p>
+      <h1 class="arch-title">Thinam First Cut (MVP) Architecture</h1>
+      <p class="arch-subtitle">Streamlined technical specification focused purely on the single-player Voice & Text experience.</p>
     </header>
 
-    <!-- Operational Tiers -->
+    <!-- Topology -->
     <section>
-      <h2 class="section-heading">1. Operational System Tiers Architecture</h2>
-      <div class="arch-grid" style="margin-bottom: 1.5rem;">
-        
-        <div class="tier-card">
-          <span class="tier-badge tier-personal">PERSONAL EDITION</span>
-          <h3 class="tier-title">Zero-Friction Life Log</h3>
-          <p class="tier-desc">Automated 4-domain classification (Personal, Emotion, Health, Finance), location weather greetings, and memory recommendations.</p>
-        </div>
-
-        <div class="tier-card">
-          <span class="tier-badge tier-enterprise">ENTERPRISE EDITION</span>
-          <h3 class="tier-title">Team Workspace Hub</h3>
-          <p class="tier-desc">Multi-tenant team standups, document OCR, executive TL;DR digests, pgvector search, and SAML/Okta SSO.</p>
-        </div>
-
-        <div class="tier-card">
-          <span class="tier-badge tier-social">SOCIAL & PROFESSIONAL</span>
-          <h3 class="tier-title">Build-in-Public Network</h3>
-          <p class="tier-desc">Public proof-of-work feeds (X/Twitter style) and automated monthly accomplishment portfolio digests (LinkedIn style).</p>
-        </div>
-
-      </div>
-
+      <h2 class="section-heading">1. End-to-End Component Topology</h2>
       <div class="diagram-card">
-        <div class="diagram-title">📊 Operational Platform Tiers Flow</div>
-        <pre class="mermaid">
-flowchart LR
-    subgraph ThinamPlatform ["Thinam Operational Architecture"]
-        direction TB
-        
-        subgraph Tier1 ["Personal Edition"]
-            P1 ["Daily Voice/Text Log"]
-            P2 ["4-Domain Categorization"]
-            P3 ["Location Weather Greeting"]
-            P4 ["Personal Habit Insights"]
-        end
-
-        subgraph Tier2 ["Enterprise Edition"]
-            E1 ["Multi-Tenant Workspaces"]
-            E2 ["Automated Voice/Text Standups"]
-            E3 ["Document & Receipt OCR"]
-            E4 ["Executive Weekly TL;DR Digests"]
-            E5 ["SAML 2.0 / Okta SSO & RLS"]
-        end
-
-        subgraph Tier3 ["Professional & Social"]
-            S1 ["Build in Public Feeds"]
-            S2 ["Monthly Accomplishment Digest"]
-            S3 ["Peer Learning Networks"]
-        end
-    end
-        </pre>
-      </div>
-    </section>
-
-    <!-- End-to-End Diagram -->
-    <section>
-      <h2 class="section-heading">2. High-Level Component Topology</h2>
-      <div class="diagram-card">
-        <div class="diagram-title">⚡ End-to-End System Processing Topology</div>
+        <div class="diagram-title">⚡ High-Level MVP Flow</div>
         <pre class="mermaid">
 flowchart TB
-    subgraph ClientLayer ["1. Client Application Layer (Next.js 15)"]
-        UI_Capture ["Zero-Friction Capture Box\n(Voice, Text, Photo, Doc)"]
-        UI_Weather ["Location & Weather Widget"]
-        UI_Workspace ["Workspace Switcher\n(Personal / Enterprise / Public)"]
+    subgraph ClientLayer["1. Client Application Layer (Next.js)"]
+        UI_Capture["Zero-Friction Capture Box<br/>(Voice, Text)"]
     end
 
-    subgraph GatewayLayer ["2. API Gateway & Security"]
-        Gateway ["API Gateway\n(/api/v1/*)"]
-        Auth ["NextAuth / OAuth2 / SAML SSO"]
-        RLS_Guard ["Tenant Context & RLS Guard"]
-        RateLimiter ["Rate Limiter & Input Validator"]
+    subgraph GatewayLayer["2. API Gateway & Security"]
+        Gateway["API Gateway<br/>(/api/v1/*)"]
+        Auth["NextAuth (Google/GitHub)"]
     end
 
-    subgraph IngestionLayer ["3. Multi-Modal Ingestion Engines"]
-        AudioProc ["Voice Engine\n(MediaRecorder API)"]
-        OCRProc ["Vision & Document OCR\n(GPT-4 Vision / Tesseract)"]
-        TextProc ["Text & Weather Ingestor"]
+    subgraph IngestionLayer["3. Ingestion Engines"]
+        AudioProc["Voice Engine<br/>(MediaRecorder API)"]
+        TextProc["Text Ingestor"]
     end
 
-    subgraph IntelligenceLayer ["4. Thinam AI Intelligence Engine"]
-        LLM_Classifier ["Auto-Categorizer\n(4 Core Domains)"]
-        LLM_Persona ["Empathetic Companion Persona"]
-        LLM_Digest ["Executive TL;DR Summarizer"]
-        Predictive_Engine ["Predictive Habit Rec Engine"]
+    subgraph IntelligenceLayer["4. Thinam AI Engine"]
+        LLM_Classifier["Auto-Categorizer<br/>(4 Core Domains)"]
     end
 
-    subgraph DataLayer ["5. Storage & Vector DB Engine"]
-        PostgreSQL [("PostgreSQL\n(Relational Metadata)")]
-        PgVector [("pgvector\n(1536-dim Embeddings)")]
-        ObjectStore [("S3 / MinIO\n(Audio & Media Storage)")]
+    subgraph DataLayer["5. Storage Engine"]
+        PostgreSQL[("PostgreSQL<br/>(Relational DB)")]
+        ObjectStore[("S3 / MinIO<br/>(Audio Storage)")]
     end
 
-    subgraph ExternalAPIs ["6. External API Integrations"]
-        WhisperAPI ["OpenAI Whisper API"]
-        OpenAI_API ["OpenAI GPT-4o API"]
-        WeatherAPI ["OpenWeatherMap API"]
+    subgraph ExternalAPIs["6. External APIs"]
+        WhisperAPI["OpenAI Whisper API"]
+        OpenAI_API["OpenAI GPT-4o API"]
     end
 
     UI_Capture --> Gateway
-    UI_Weather --> Gateway
-    UI_Workspace --> Gateway
-
     Gateway --> Auth
-    Auth --> RLS_Guard
-    RLS_Guard --> RateLimiter
 
-    RateLimiter --> AudioProc
-    RateLimiter --> OCRProc
-    RateLimiter --> TextProc
+    Auth --> AudioProc
+    Auth --> TextProc
 
     AudioProc --> WhisperAPI
-    OCRProc --> OpenAI_API
     TextProc --> LLM_Classifier
-
     WhisperAPI --> LLM_Classifier
-    OpenAI_API --> LLM_Classifier
 
-    LLM_Classifier --> LLM_Persona
-    LLM_Classifier --> LLM_Digest
-    LLM_Classifier --> Predictive_Engine
-
-    LLM_Classifier --> PostgreSQL
-    LLM_Classifier --> PgVector
+    LLM_Classifier --> OpenAI_API
+    OpenAI_API --> PostgreSQL
     AudioProc --> ObjectStore
-    OCRProc --> ObjectStore
-
-    TextProc --> WeatherAPI
         </pre>
       </div>
     </section>
 
     <!-- Core Database Schemas -->
     <section>
-      <h2 class="section-heading">3. Database Entity Relationship & DDL Schema</h2>
+      <h2 class="section-heading">2. Simplified Database Schema</h2>
       
       <div class="diagram-card" style="margin-bottom: 1.5rem;">
-        <div class="diagram-title">🗄️ Database ERD (PostgreSQL + pgvector)</div>
+        <div class="diagram-title">🗄️ Database ERD (PostgreSQL)</div>
         <pre class="mermaid">
 erDiagram
-    ORGANIZATIONS ||--o{ USERS : "has many"
     USERS ||--o{ LOG_ENTRIES : "creates"
-    ORGANIZATIONS ||--o{ LOG_ENTRIES : "owns"
-    USERS ||--o{ HABIT_INSIGHTS : "generates"
-    ORGANIZATIONS ||--o{ AUDIT_LOGS : "logs"
-
-    ORGANIZATIONS {
-        uuid id PK
-        string name
-        string plan_tier
-        timestamp created_at
-    }
 
     USERS {
         uuid id PK
-        uuid organization_id FK
         string email
         string name
-        string role
-        string location_city
         timestamp created_at
     }
 
     LOG_ENTRIES {
         uuid id PK
         uuid user_id FK
-        uuid organization_id FK
         string raw_type
         text raw_content
         text media_url
         string primary_domain
         string sentiment
-        string visibility
         text ai_summary
         text_array tags
-        vector embedding
-        timestamp created_at
-    }
-
-    HABIT_INSIGHTS {
-        uuid id PK
-        uuid user_id FK
-        string category
-        text insight_text
-        text recommended_action
-        float confidence_score
-        timestamp created_at
-    }
-
-    AUDIT_LOGS {
-        uuid id PK
-        uuid organization_id FK
-        uuid user_id FK
-        string action
-        string resource_type
         timestamp created_at
     }
         </pre>
       </div>
 
-      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text-dark);">Multi-Tenant Log Entry Table (`log_entries`)</h4>
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text-dark);">Simplified Log Entry Table (`log_entries`)</h4>
       <div class="code-block">
 <span class="sql-keyword">CREATE TABLE</span> log_entries (
     id <span class="sql-type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
     user_id <span class="sql-type">UUID REFERENCES</span> users(id) <span class="sql-keyword">ON DELETE CASCADE</span>,
-    organization_id <span class="sql-type">UUID REFERENCES</span> organizations(id) <span class="sql-keyword">ON DELETE CASCADE</span>,
-    raw_type <span class="sql-type">VARCHAR(50) NOT NULL</span>, <span class="sql-comment">-- 'text', 'audio', 'image', 'document' (NO VIDEO)</span>
-    raw_content <span class="sql-type">TEXT</span>,               <span class="sql-comment">-- Transcribed audio, OCR text, or raw text</span>
+    raw_type <span class="sql-type">VARCHAR(50) NOT NULL</span>, <span class="sql-comment">-- 'text', 'audio'</span>
+    raw_content <span class="sql-type">TEXT</span>,               <span class="sql-comment">-- Transcribed speech or raw text</span>
     media_url <span class="sql-type">TEXT</span>,                 <span class="sql-comment">-- S3 asset URL</span>
     primary_domain <span class="sql-type">VARCHAR(50)</span>,     <span class="sql-comment">-- 'personal', 'emotion', 'health', 'financial'</span>
-    sentiment <span class="sql-type">VARCHAR(50)</span>,          <span class="sql-comment">-- 'positive', 'neutral', 'reflective'</span>
-    visibility <span class="sql-type">VARCHAR(50) DEFAULT</span> <span class="sql-string">'private'</span>, <span class="sql-comment">-- 'private', 'team', 'public_network'</span>
+    sentiment <span class="sql-type">VARCHAR(50)</span>,          <span class="sql-comment">-- 'positive', 'neutral', 'reflective', 'anxious'</span>
     ai_summary <span class="sql-type">TEXT</span>,                <span class="sql-comment">-- High-level 1-sentence summary</span>
-    tags <span class="sql-type">TEXT[]</span>,                    <span class="sql-comment">-- Array e.g. ['React', 'Walk', 'Receipt']</span>
-    embedding <span class="sql-type">vector(1536)</span>,         <span class="sql-comment">-- Vector embedding for RAG memory search</span>
+    tags <span class="sql-type">TEXT[]</span>,                    <span class="sql-comment">-- Array of string tags</span>
     created_at <span class="sql-type">TIMESTAMP WITH TIME ZONE DEFAULT</span> CURRENT_TIMESTAMP
 );
       </div>
     </section>
 
-    <!-- Multi-Modal Ingestion Pipelines -->
+    <!-- Ingestion Pipeline -->
     <section>
-      <h2 class="section-heading">4. Multi-Modal Ingestion & Intelligence Pipelines</h2>
+      <h2 class="section-heading">3. MVP Ingestion Pipeline</h2>
       
-      <!-- Voice Pipeline Diagram -->
       <div class="diagram-card" style="margin-bottom: 1.5rem;">
         <div class="diagram-title">🎙️ Pipeline 1: Voice Note Processing Stream</div>
         <pre class="mermaid">
@@ -457,10 +249,10 @@ sequenceDiagram
     autonumber
     actor User
     participant WebClient as Next.js Client
-    participant Storage as S3 / MinIO Storage
+    participant Storage as S3 Storage
     participant Whisper as OpenAI Whisper API
     participant LLM as GPT-4o Classifier
-    participant VectorDB as PostgreSQL (pgvector)
+    participant DB as PostgreSQL
 
     User->>WebClient: Click Record & Speak Audio Note
     WebClient->>WebClient: Capture Audio Stream (MediaRecorder API)
@@ -470,171 +262,50 @@ sequenceDiagram
     Whisper-->>WebClient: Return Transcribed Text
     WebClient->>LLM: Send Transcribed Text + Media URL
     LLM->>LLM: Extract Domain, Sentiment, Summary & Tags
-    LLM->>VectorDB: Generate 1536-dim Embedding & Store Log Record
-    VectorDB-->>WebClient: Return Created Entry Record
-    WebClient-->>User: Render Interactive Log Card & AI Companion Greeting
+    LLM->>DB: Store Log Record
+    DB-->>WebClient: Return Created Entry Record
+    WebClient-->>User: Render Interactive Log Card
         </pre>
-      </div>
-
-      <!-- OCR Pipeline Diagram -->
-      <div class="diagram-card" style="margin-bottom: 1.5rem;">
-        <div class="diagram-title">🖼️ Pipeline 2: Image & Document OCR Processing Pipeline</div>
-        <pre class="mermaid">
-flowchart TD
-    A["User Drops Media (PNG, JPG, PDF, DOCX)"] --> B{"Determine File Extension"}
-    
-    B -- "Image (PNG/JPG/WEBP)" --> C["GPT-4 Vision / Tesseract OCR Engine"]
-    B -- "Document (PDF/DOCX/CSV)" --> D["PDF Parser / DocX Text Stream Extractor"]
-    
-    C --> E["Extracted Plaintext Stream"]
-    D --> E
-    
-    E --> F["AI Multi-Domain Classifier"]
-    
-    F --> G{"Classify Domain"}
-    G -- "Receipt / Spending" --> H["Domain: Financial"]
-    G -- "Lab Result / Vital Log" --> I["Domain: Health"]
-    G -- "Code / Architecture Schema" --> J["Domain: Engineering"]
-    G -- "Journal / Emotional Reflection" --> K["Domain: Emotion / Personal"]
-    
-    H --> L["Generate Summary, Sentiment & Tags"]
-    I --> L
-    J --> L
-    K --> L
-    
-    L --> M["Persist in PostgreSQL + pgvector + Upload Media to S3"]
-        </pre>
-      </div>
-
-      <!-- Executive Digest Pipeline -->
-      <div class="diagram-card" style="margin-bottom: 1.5rem;">
-        <div class="diagram-title">📈 Pipeline 3: Executive Team Digest Synthesis Pipeline</div>
-        <pre class="mermaid">
-sequenceDiagram
-    autonumber
-    actor TeamLead as Team Manager / Executive
-    participant Gateway as API Gateway
-    participant Analytics as Analytics Digest Engine
-    participant VectorDB as PostgreSQL Store
-    participant Summarizer as GPT-4o Executive Synthesizer
-    participant Dashboard as Team Portal UI
-
-    TeamLead->>Gateway: GET /api/v1/analytics/digest?workspace=team&period=weekly
-    Gateway->>Analytics: Validate Role (admin/manager) & Organization RLS
-    Analytics->>VectorDB: Query Team Log Entries (Past 7 Days)
-    VectorDB-->>Analytics: Return Aggregated Entry Dataset
-    Analytics->>Summarizer: Send Aggregated Entries JSON + Prompt Template
-    Summarizer->>Summarizer: Synthesize TL;DR, Domain Breakdown & Detect Blockers
-    Summarizer-->>Analytics: Return Digest JSON Object
-    Analytics-->>Gateway: 200 OK Response
-    Gateway-->>Dashboard: Render Interactive Executive Digest Widget
-        </pre>
-      </div>
-
-      <!-- RAG Memory Pipeline -->
-      <div class="diagram-card">
-        <div class="diagram-title">🔮 Pipeline 4: Memory-Driven RAG & Predictive Habit Engine</div>
-        <pre class="mermaid">
-sequenceDiagram
-    autonumber
-    actor User
-    participant App as Thinam Application
-    participant Weather as OpenWeather API
-    participant VectorDB as pgvector Memory Store
-    participant RecEngine as Predictive Habit Engine
-    participant UI as Dashboard View
-
-    User->>App: Open Dashboard / Request Daily Insights
-    App->>Weather: Fetch Current City Weather (lat, lon)
-    Weather-->>App: Return 72°F Sunny + Greeting Context
-    App->>VectorDB: Perform Cosine Similarity Vector Search (user_id + 30 day logs)
-    VectorDB-->>App: Return Relevant Historical Memory Vectors
-    App->>RecEngine: Synthesize Weather Context + Historical Memory
-    RecEngine->>RecEngine: Detect Correlation (e.g., Morning walk -> +40% daily energy)
-    RecEngine-->>UI: Display Personalized Habit Recommendation & Contextual Greeting
-        </pre>
-      </div>
-    </section>
-
-    <!-- Security & Compliance -->
-    <section>
-      <h2 class="section-heading">5. Security & Multi-Tenant Isolation Architecture</h2>
-      <div class="diagram-card" style="margin-bottom: 1.5rem;">
-        <div class="diagram-title">🔒 Multi-Tenant Authorization & Row-Level Security (RLS)</div>
-        <pre class="mermaid">
-flowchart TD
-    subgraph ClientReq ["1. Incoming HTTP Request"]
-        Req ["POST /api/v1/entries\nHeader: Authorization Bearer <JWT>"]
-    end
-
-    subgraph AuthLayer ["2. API Gateway Authorization"]
-        VerifyToken ["Verify JWT Signature / Okta Session"]
-        ExtractContext ["Extract user_id & organization_id"]
-    end
-
-    subgraph DBLayer ["3. PostgreSQL Engine (Row-Level Security)"]
-        SetTenant ["SET LOCAL app.current_tenant = organization_id"]
-        RLSPolicy {"Postgres RLS Policy Guard"}
-        
-        RLSPolicy -- "Match Tenant" --> Pass ["SELECT / INSERT Execution Allowed"]
-        RLSPolicy -- "Mismatch Tenant" --> Reject ["Access Denied (403 Forbidden Error)"]
-    end
-
-    Req --> VerifyToken
-    VerifyToken --> ExtractContext
-    ExtractContext --> SetTenant
-    SetTenant --> RLSPolicy
-        </pre>
-      </div>
-
-      <div class="arch-grid" style="grid-template-columns: repeat(2, 1fr);">
-        <div class="tier-card">
-          <h4 style="font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--text-dark);">Multi-Tenant Row-Level Security (RLS)</h4>
-          <p class="tier-desc">PostgreSQL policies ensure strict data isolation between different organization workspaces and user accounts.</p>
-        </div>
-        <div class="tier-card">
-          <h4 style="font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--text-dark);">Encryption & SSO Integration</h4>
-          <p class="tier-desc">AES-256 data encryption at rest, TLS 1.3 in transit, and SAML 2.0 / Okta / Google Workspace SSO integration.</p>
-        </div>
       </div>
     </section>
 
     <!-- Deployment Topology -->
     <section style="margin-bottom: 2rem;">
-      <h2 class="section-heading">6. Cloud Infrastructure & Deployment Topology</h2>
+      <h2 class="section-heading">4. Cloud Infrastructure</h2>
       <div class="diagram-card">
-        <div class="diagram-title">☁️ Infrastructure & Cloud Service Boundary</div>
+        <div class="diagram-title">☁️ Deployment Topology</div>
         <pre class="mermaid">
 flowchart TB
-    subgraph Edge ["1. Global Edge CDN"]
-        Vercel ["Vercel CDN / Edge Network\n(Global Anycast Routing)"]
+    subgraph Edge["1. Edge CDN"]
+        Vercel["Vercel CDN"]
     end
 
-    subgraph Compute ["2. Application Compute"]
-        NextServer ["Next.js 15 Serverless Functions\n(Node.js Runtime)"]
+    subgraph Compute["2. Compute"]
+        NextServer["Next.js Serverless Functions"]
     end
 
-    subgraph DataStore ["3. Managed Data Tier"]
-        DB [("Supabase / Managed PostgreSQL\n(PostgreSQL 16 + pgvector)")]
-        S3 [("AWS S3 / MinIO Storage\n(Audio/Doc Asset Buckets)")]
-        Redis [("Upstash Redis\n(Session & Rate-Limiting Cache)")]
+    subgraph DataStore["3. Managed Data Tier"]
+        DB[("Supabase (PostgreSQL)")]
+        S3[("AWS S3 (Audio Assets)")]
     end
 
-    subgraph ExtServices ["4. External AI & Context Services"]
-        OpenAI ["OpenAI API (GPT-4o & Whisper)"]
-        Weather ["OpenWeatherMap API"]
+    subgraph ExtServices["4. External Services"]
+        OpenAI["OpenAI API"]
     end
 
     Vercel --> NextServer
     NextServer --> DB
     NextServer --> S3
-    NextServer --> Redis
     NextServer --> OpenAI
-    NextServer --> Weather
         </pre>
       </div>
     </section>
 
   </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { fontFamily: 'Inter' } });
+  </script>
 </body>
 </html>

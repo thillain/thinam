@@ -1,188 +1,94 @@
-# Thinam System Architecture & Enterprise / Social Specification
+# Thinam MVP System Architecture
 
 > [!NOTE]
-> **Thinam** (தினமும் - Daily) is an empathetic, AI-powered daily multi-modal capture and intelligence platform. It scales across three operational tiers: Personal Zero-Friction Logging, Enterprise Workspace Intelligence, and Professional Build-in-Public Networks.
+> **Thinam** (தினமும் - Daily) is a zero-friction, AI-powered personal daily capture platform. The MVP focuses strictly on a single-player personal edition, supporting Voice and Text ingestion with automated AI domain classification.
 
 ---
 
-## 1. Executive System Vision & Operational Tiers
+## 1. Executive System Vision (MVP)
 
-Thinam provides a unified ingestion framework for multi-modal data (*Audio Voice Notes, Text Logs, Photos/Screenshots, and PDF/DOCX Documents*) without requiring manual user tagging. The engine automatically routes inputs into four core life domains (**Personal**, **Emotion**, **Health**, **Financial**) and workspace domains (**Engineering**, **Product**).
-
-### 1.1 Operational Tiers Overview
-
-```mermaid
-flowchart LR
-    subgraph ThinamPlatform ["Thinam Operational Platform Architecture"]
-        direction TB
-        
-        subgraph Tier1 ["Personal Edition"]
-            P1 ["Zero-Friction Daily Log (Voice/Text)"]
-            P2 ["Automated 4-Domain Classification"]
-            P3 ["Location Weather Greetings"]
-            P4 ["Predictive Personal Habit Insights"]
-        end
-
-        subgraph Tier2 ["Enterprise Edition"]
-            E1 ["Multi-Tenant Team Workspaces"]
-            E2 ["Automated Voice/Text Standups"]
-            E3 ["Document & Receipt OCR"]
-            E4 ["Executive Weekly TL;DR Digests"]
-            E5 ["SAML 2.0 / Okta SSO & RLS"]
-        end
-
-        subgraph Tier3 ["Professional & Social"]
-            S1 ["Build in Public Stream"]
-            S2 ["Monthly Accomplishment Digest"]
-            S3 ["Peer Learning Networks"]
-        end
-    end
-```
+Thinam provides a unified ingestion framework for personal logging (*Voice Notes and Text Logs*) without requiring manual user tagging. The engine automatically routes inputs into four core life domains (**Personal**, **Emotion**, **Health**, **Financial**). 
 
 ---
 
-## 2. End-to-End System Architecture
+## 2. End-to-End Component Topology
 
-The architecture follows a modular, layer-separated pattern built around a Next.js client, an API Gateway with SAML/OAuth2 authentication, multi-modal ingestion processors, an AI classification/synthesis engine, and PostgreSQL with `pgvector` storage.
-
-### 2.1 High-Level Component Topology
+The architecture follows a modular pattern built around a Next.js client, an API Gateway, an audio ingestion processor, an AI classification engine (GPT-4o), and standard PostgreSQL.
 
 ```mermaid
 flowchart TB
-    subgraph ClientLayer ["1. Client Application Layer (Next.js 15)"]
-        UI_Capture ["Zero-Friction Capture Box\n(Voice, Text, Photo, Doc)"]
-        UI_Weather ["Location & Weather Widget"]
-        UI_Workspace ["Workspace Switcher\n(Personal / Enterprise / Public)"]
+    subgraph ClientLayer["1. Client Application Layer (Next.js)"]
+        UI_Capture["Zero-Friction Capture Box<br/>(Voice, Text)"]
     end
 
-    subgraph GatewayLayer ["2. API Gateway & Security"]
-        Gateway ["API Gateway\n(/api/v1/*)"]
-        Auth ["NextAuth / OAuth2 / SAML SSO"]
-        RLS_Guard ["Tenant Context & RLS Guard"]
-        RateLimiter ["Rate Limiter & Input Validator"]
+    subgraph GatewayLayer["2. API Gateway & Security"]
+        Gateway["API Gateway<br/>(/api/v1/*)"]
+        Auth["NextAuth (Google/GitHub)"]
     end
 
-    subgraph IngestionLayer ["3. Multi-Modal Ingestion Engines"]
-        AudioProc ["Voice Engine\n(MediaRecorder API)"]
-        OCRProc ["Vision & Document OCR\n(GPT-4 Vision / Tesseract)"]
-        TextProc ["Text & Weather Ingestor"]
+    subgraph IngestionLayer["3. Ingestion Engines"]
+        AudioProc["Voice Engine<br/>(MediaRecorder API)"]
+        TextProc["Text Ingestor"]
     end
 
-    subgraph IntelligenceLayer ["4. Thinam AI Intelligence Engine"]
-        LLM_Classifier ["Auto-Categorizer\n(4 Core Domains)"]
-        LLM_Persona ["Empathetic Companion Persona"]
-        LLM_Digest ["Executive TL;DR Summarizer"]
-        Predictive_Engine ["Predictive Habit Rec Engine"]
+    subgraph IntelligenceLayer["4. Thinam AI Engine"]
+        LLM_Classifier["Auto-Categorizer<br/>(4 Core Domains)"]
     end
 
-    subgraph DataLayer ["5. Storage & Vector DB Engine"]
-        PostgreSQL [("PostgreSQL\n(Relational Metadata)")]
-        PgVector [("pgvector\n(1536-dim Embeddings)")]
-        ObjectStore [("S3 / MinIO\n(Audio & Media Storage)")]
+    subgraph DataLayer["5. Storage Engine"]
+        PostgreSQL[("PostgreSQL<br/>(Relational DB)")]
+        ObjectStore[("S3 / MinIO<br/>(Audio Storage)")]
     end
 
-    subgraph ExternalAPIs ["6. External API Integrations"]
-        WhisperAPI ["OpenAI Whisper API"]
-        OpenAI_API ["OpenAI GPT-4o API"]
-        WeatherAPI ["OpenWeatherMap API"]
+    subgraph ExternalAPIs["6. External APIs"]
+        WhisperAPI["OpenAI Whisper API"]
+        OpenAI_API["OpenAI GPT-4o API"]
     end
 
     UI_Capture --> Gateway
-    UI_Weather --> Gateway
-    UI_Workspace --> Gateway
-
     Gateway --> Auth
-    Auth --> RLS_Guard
-    RLS_Guard --> RateLimiter
 
-    RateLimiter --> AudioProc
-    RateLimiter --> OCRProc
-    RateLimiter --> TextProc
+    Auth --> AudioProc
+    Auth --> TextProc
 
     AudioProc --> WhisperAPI
-    OCRProc --> OpenAI_API
     TextProc --> LLM_Classifier
-
     WhisperAPI --> LLM_Classifier
-    OpenAI_API --> LLM_Classifier
 
-    LLM_Classifier --> LLM_Persona
-    LLM_Classifier --> LLM_Digest
-    LLM_Classifier --> Predictive_Engine
-
-    LLM_Classifier --> PostgreSQL
-    LLM_Classifier --> PgVector
+    LLM_Classifier --> OpenAI_API
+    OpenAI_API --> PostgreSQL
     AudioProc --> ObjectStore
-    OCRProc --> ObjectStore
-
-    TextProc --> WeatherAPI
 ```
 
 ---
 
-## 3. Core Database Schemas & Entity Relationships
+## 3. Database Entity Relationship & Schema
 
-The data model uses PostgreSQL with the `pgvector` extension for vector similarity search. Multi-tenancy is enforced using `organization_id` foreign keys and PostgreSQL Row-Level Security (RLS).
+For the V1 MVP, the data model is simplified to support single-user accounts (no multi-tenant organizations) and basic logging (no vector embeddings).
 
 ### 3.1 Entity Relationship Diagram (ERD)
 
 ```mermaid
 erDiagram
-    ORGANIZATIONS ||--o{ USERS : "has many"
     USERS ||--o{ LOG_ENTRIES : "creates"
-    ORGANIZATIONS ||--o{ LOG_ENTRIES : "owns"
-    USERS ||--o{ HABIT_INSIGHTS : "generates"
-    ORGANIZATIONS ||--o{ AUDIT_LOGS : "logs"
-
-    ORGANIZATIONS {
-        uuid id PK
-        string name
-        string plan_tier
-        timestamp created_at
-    }
 
     USERS {
         uuid id PK
-        uuid organization_id FK
         string email
         string name
-        string role
-        string location_city
         timestamp created_at
     }
 
     LOG_ENTRIES {
         uuid id PK
         uuid user_id FK
-        uuid organization_id FK
         string raw_type
         text raw_content
         text media_url
         string primary_domain
         string sentiment
-        string visibility
         text ai_summary
         text_array tags
-        vector embedding
-        timestamp created_at
-    }
-
-    HABIT_INSIGHTS {
-        uuid id PK
-        uuid user_id FK
-        string category
-        text insight_text
-        text recommended_action
-        float confidence_score
-        timestamp created_at
-    }
-
-    AUDIT_LOGS {
-        uuid id PK
-        uuid organization_id FK
-        uuid user_id FK
-        string action
-        string resource_type
         timestamp created_at
     }
 ```
@@ -190,71 +96,34 @@ erDiagram
 ### 3.2 SQL DDL Specification
 
 ```sql
--- Core Extensions
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "vector";
-
--- Organizations Table
-CREATE TABLE organizations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(255) NOT NULL,
-    plan_tier VARCHAR(50) DEFAULT 'enterprise', -- 'personal', 'team', 'enterprise'
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
 
 -- Users Table
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    organization_id UUID REFERENCES organizations(id) ON DELETE CASCADE,
     email VARCHAR(255) UNIQUE NOT NULL,
     name VARCHAR(255),
-    role VARCHAR(50) DEFAULT 'member', -- 'admin', 'manager', 'member'
-    location_city VARCHAR(100),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
--- Multi-Modal Log Entries Table
+-- Log Entries Table
 CREATE TABLE log_entries (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-    organization_id UUID REFERENCES organizations(id) ON DELETE CASCADE,
-    raw_type VARCHAR(50) NOT NULL, -- 'text', 'audio', 'image', 'document' (NO VIDEO)
-    raw_content TEXT,               -- Raw text, transcribed speech, or OCR extracted text
-    media_url TEXT,                 -- URL to S3 audio/file/image asset
-    primary_domain VARCHAR(50),     -- 'personal', 'emotion', 'health', 'financial', 'engineering'
+    raw_type VARCHAR(50) NOT NULL, -- 'text', 'audio'
+    raw_content TEXT,               -- Transcribed speech or raw text
+    media_url TEXT,                 -- URL to S3 audio asset
+    primary_domain VARCHAR(50),     -- 'personal', 'emotion', 'health', 'financial'
     sentiment VARCHAR(50),          -- 'positive', 'neutral', 'reflective', 'anxious'
-    visibility VARCHAR(50) DEFAULT 'private', -- 'private', 'team', 'public_network'
     ai_summary TEXT,                -- High-level 1-sentence summary
-    tags TEXT[],                    -- Array of tags e.g. ['React', 'Walk', 'Receipt']
-    embedding vector(1536),         -- Vector embedding for historical memory search
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
--- Predictive Habit Insights Table
-CREATE TABLE habit_insights (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-    category VARCHAR(50) NOT NULL,
-    insight_text TEXT NOT NULL,
-    recommended_action TEXT NOT NULL,
-    confidence_score FLOAT DEFAULT 0.0,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
--- Security Audit Logs Table
-CREATE TABLE audit_logs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    organization_id UUID REFERENCES organizations(id) ON DELETE CASCADE,
-    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
-    action VARCHAR(100) NOT NULL,
-    resource_type VARCHAR(100) NOT NULL,
+    tags TEXT[],                    -- Array of string tags
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
 ---
 
-## 4. Multi-Modal Processing Pipelines
+## 4. Ingestion Pipeline
 
 ### Pipeline 1: Voice Note Processing Stream
 
@@ -263,10 +132,10 @@ sequenceDiagram
     autonumber
     actor User
     participant WebClient as Next.js Client
-    participant Storage as S3 / MinIO Storage
+    participant Storage as S3 Storage
     participant Whisper as OpenAI Whisper API
     participant LLM as GPT-4o Classifier
-    participant VectorDB as PostgreSQL (pgvector)
+    participant DB as PostgreSQL
 
     User->>WebClient: Click Record & Speak Audio Note
     WebClient->>WebClient: Capture Audio Stream (MediaRecorder API)
@@ -276,156 +145,36 @@ sequenceDiagram
     Whisper-->>WebClient: Return Transcribed Text
     WebClient->>LLM: Send Transcribed Text + Media URL
     LLM->>LLM: Extract Domain, Sentiment, Summary & Tags
-    LLM->>VectorDB: Generate 1536-dim Embedding & Store Log Record
-    VectorDB-->>WebClient: Return Created Entry Record
-    WebClient-->>User: Render Interactive Log Card & AI Companion Greeting
-```
-
-### Pipeline 2: Image & Document OCR Processing Pipeline
-
-```mermaid
-flowchart TD
-    A["User Drops Media (PNG, JPG, PDF, DOCX)"] --> B{"Determine File Extension"}
-    
-    B -- "Image (PNG/JPG/WEBP)" --> C["GPT-4 Vision / Tesseract OCR Engine"]
-    B -- "Document (PDF/DOCX/CSV)" --> D["PDF Parser / DocX Text Stream Extractor"]
-    
-    C --> E["Extracted Plaintext Stream"]
-    D --> E
-    
-    E --> F["AI Multi-Domain Classifier"]
-    
-    F --> G{"Classify Domain"}
-    G -- "Receipt / Spending" --> H["Domain: Financial"]
-    G -- "Lab Result / Vital Log" --> I["Domain: Health"]
-    G -- "Code / Architecture Schema" --> J["Domain: Engineering"]
-    G -- "Journal / Emotional Reflection" --> K["Domain: Emotion / Personal"]
-    
-    H --> L["Generate Summary, Sentiment & Tags"]
-    I --> L
-    J --> L
-    K --> L
-    
-    L --> M["Persist in PostgreSQL + pgvector + Upload Media to S3"]
-```
-
-### Pipeline 3: Executive Team Digest Synthesis Pipeline
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor TeamLead as Team Manager / Executive
-    participant Gateway as API Gateway
-    participant Analytics as Analytics Digest Engine
-    participant VectorDB as PostgreSQL Store
-    participant Summarizer as GPT-4o Executive Synthesizer
-    participant Dashboard as Team Portal UI
-
-    TeamLead->>Gateway: GET /api/v1/analytics/digest?workspace=team&period=weekly
-    Gateway->>Analytics: Validate Role (admin/manager) & Organization RLS
-    Analytics->>VectorDB: Query Team Log Entries (Past 7 Days)
-    VectorDB-->>Analytics: Return Aggregated Entry Dataset
-    Analytics->>Summarizer: Send Aggregated Entries JSON + Prompt Template
-    Summarizer->>Summarizer: Synthesize TL;DR, Domain Breakdown & Detect Blockers
-    Summarizer-->>Analytics: Return Digest JSON Object
-    Analytics-->>Gateway: 200 OK Response
-    Gateway-->>Dashboard: Render Interactive Executive Digest Widget
-```
-
-### Pipeline 4: Memory-Driven RAG & Predictive Habit Engine
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant App as Thinam Application
-    participant Weather as OpenWeather API
-    participant VectorDB as pgvector Memory Store
-    participant RecEngine as Predictive Habit Engine
-    participant UI as Dashboard View
-
-    User->>App: Open Dashboard / Request Daily Insights
-    App->>Weather: Fetch Current City Weather (lat, lon)
-    Weather-->>App: Return 72°F Sunny + Greeting Context
-    App->>VectorDB: Perform Cosine Similarity Vector Search (user_id + 30 day logs)
-    VectorDB-->>App: Return Relevant Historical Memory Vectors
-    App->>RecEngine: Synthesize Weather Context + Historical Memory
-    RecEngine->>RecEngine: Detect Correlation (e.g., Morning walk -> +40% daily energy)
-    RecEngine-->>UI: Display Personalized Habit Recommendation & Contextual Greeting
+    LLM->>DB: Store Log Record
+    DB-->>WebClient: Return Created Entry Record
+    WebClient-->>User: Render Interactive Log Card
 ```
 
 ---
 
-## 5. Security & Multi-Tenant Isolation Architecture
-
-Thinam implements strict tenant boundary enforcement using PostgreSQL Row-Level Security (RLS) coupled with SAML 2.0 and OAuth2 authorization checks.
-
-### 5.1 Multi-Tenant Request Authorization Flow
-
-```mermaid
-flowchart TD
-    subgraph ClientReq ["1. Incoming HTTP Request"]
-        Req ["POST /api/v1/entries\nHeader: Authorization Bearer <JWT>"]
-    end
-
-    subgraph AuthLayer ["2. API Gateway Authorization"]
-        VerifyToken ["Verify JWT Signature / Okta Session"]
-        ExtractContext ["Extract user_id & organization_id"]
-    end
-
-    subgraph DBLayer ["3. PostgreSQL Engine (Row-Level Security)"]
-        SetTenant ["SET LOCAL app.current_tenant = organization_id"]
-        RLSPolicy {"Postgres RLS Policy Guard"}
-        
-        RLSPolicy -- "Match Tenant" --> Pass ["SELECT / INSERT Execution Allowed"]
-        RLSPolicy -- "Mismatch Tenant" --> Reject ["Access Denied (403 Forbidden Error)"]
-    end
-
-    Req --> VerifyToken
-    VerifyToken --> ExtractContext
-    ExtractContext --> SetTenant
-    SetTenant --> RLSPolicy
-```
-
-### 5.2 Enterprise Security Matrix
-
-| Feature | Implementation | Compliance Standard |
-| :--- | :--- | :--- |
-| **Data Encryption at Rest** | AES-256 Volume & Storage Encryption | SOC2 Type II, ISO 27001 |
-| **Data Encryption in Transit** | TLS 1.3 Strict HTTPS Protocol | OWASP Top 10 |
-| **Multi-Tenant Isolation** | PostgreSQL Row-Level Security (RLS) | Enterprise Multi-Tenancy |
-| **Authentication** | SAML 2.0 / OAuth2 (Okta, Azure AD, Google) | Enterprise SSO |
-| **Audit Logging** | Immutable `audit_logs` SQL Records | HIPAA / Enterprise Audit |
-
----
-
-## 6. Infrastructure & Deployment Topology
+## 5. Deployment Topology
 
 ```mermaid
 flowchart TB
-    subgraph Edge ["1. Global Edge CDN"]
-        Vercel ["Vercel CDN / Edge Network\n(Global Anycast Routing)"]
+    subgraph Edge["1. Edge CDN"]
+        Vercel["Vercel CDN"]
     end
 
-    subgraph Compute ["2. Application Compute"]
-        NextServer ["Next.js 15 Serverless Functions\n(Node.js Runtime)"]
+    subgraph Compute["2. Compute"]
+        NextServer["Next.js Serverless Functions"]
     end
 
-    subgraph DataStore ["3. Managed Data Tier"]
-        DB [("Supabase / Managed PostgreSQL\n(PostgreSQL 16 + pgvector)")]
-        S3 [("AWS S3 / MinIO Storage\n(Audio/Doc Asset Buckets)")]
-        Redis [("Upstash Redis\n(Session & Rate-Limiting Cache)")]
+    subgraph DataStore["3. Managed Data Tier"]
+        DB[("Supabase (PostgreSQL)")]
+        S3[("AWS S3 (Audio Assets)")]
     end
 
-    subgraph ExtServices ["4. External AI & Context Services"]
-        OpenAI ["OpenAI API (GPT-4o & Whisper)"]
-        Weather ["OpenWeatherMap API"]
+    subgraph ExtServices["4. External Services"]
+        OpenAI["OpenAI API"]
     end
 
     Vercel --> NextServer
     NextServer --> DB
     NextServer --> S3
-    NextServer --> Redis
     NextServer --> OpenAI
-    NextServer --> Weather
 ```
