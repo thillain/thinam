@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinam | Personal, Team & Professional Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Thinam - Enterprise & Social Network Styling */
+:root {
+  --bg-app: #FAFAF7;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  
+  --border-light: #EBEBE6;
+  --border-focus: #5B4BD8;
+
+  --text-dark: #1F2937;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+
+  --purple-main: #5B4BD8;
+  --purple-light: #F0EEFF;
+
+  --dot-purple: #5B4BD8;
+  --dot-green: #10B981;
+  --dot-blue: #3B82F6;
+  --dot-red: #EF4444;
+  --dot-orange: #F59E0B;
+  --dot-gray: #D1D5DB;
+
+  /* 3-Pillar Shift Colors */
+  --auditory-bg: #FFF7ED;
+  --auditory-border: #FED7AA;
+  --auditory-accent: #EA580C;
+  --cognitive-bg: #EFF6FF;
+  --cognitive-border: #BFDBFE;
+  --cognitive-accent: #1D4ED8;
+  --actionable-bg: #F0FDF4;
+  --actionable-border: #BBF7D0;
+  --actionable-accent: #16A34A;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem 1rem;
+}
+
+/* Outer App Container */
+.app-layout {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  min-height: 780px;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 240px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-light);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.025em;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Workspace Switcher */
+.workspace-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: #F9F9F6;
+  border: 1px solid var(--border-light);
+  padding: 0.65rem;
+  border-radius: 10px;
+}
+
+.switcher-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+}
+
+.workspace-select {
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.workspace-select:focus {
+  outline: none;
+  border-color: var(--purple-main);
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text-dark);
+  background: #F3F3EF;
+}
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  margin-bottom: 0.6rem;
+  padding-left: 0.85rem;
+}
+
+/* Dots */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-purple { background-color: var(--dot-purple); }
+.dot-green { background-color: var(--dot-green); }
+.dot-blue { background-color: var(--dot-blue); }
+.dot-red { background-color: var(--dot-red); }
+.dot-orange { background-color: var(--dot-orange); }
+.dot-gray { background-color: var(--dot-gray); }
+
+/* Sidebar Footer Streak */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.streak-pill {
+  background: #FEF3C7;
+  color: #D97706;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.streak-text {
+  color: var(--text-muted);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  background: var(--bg-app);
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  max-height: 850px;
+}
+
+/* Header */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.page-date {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.weather-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.weather-icon { font-size: 1.1rem; }
+.weather-temp { font-weight: 600; color: var(--text-dark); display: block; }
+.weather-sub { color: var(--text-muted); font-size: 0.72rem; }
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-main), #8B5CF6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(91, 75, 216, 0.3);
+}
+
+/* Quick Capture Card */
+.quick-capture-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-capture-card:focus-within {
+  border-color: rgba(91, 75, 216, 0.4);
+  box-shadow: 0 4px 14px rgba(91, 75, 216, 0.08);
+}
+
+.capture-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.capture-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+}
+
+.ai-auto-badge {
+  font-size: 0.72rem;
+  color: var(--purple-main);
+  background: var(--purple-light);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.visibility-toggle {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+  background: #F3F3EF;
+  padding: 0.2rem;
+  border-radius: var(--radius-pill);
+}
+
+.vis-btn {
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.vis-btn.active {
+  background: white;
+  color: var(--text-dark);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.shortcut-badge {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  background: #F3F3EF;
+  border: 1px solid var(--border-light);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+#captureText {
+  width: 100%;
+  height: 80px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  resize: vertical;
+  background: #FFFFFF;
+}
+
+#captureText:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.capture-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.media-triggers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.media-btn {
+  background: none;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.15s ease;
+}
+
+.media-btn:hover {
+  background: #F9F9F6;
+  color: var(--text-dark);
+  border-color: #D1D5DB;
+}
+
+.no-video-hint {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-left: 0.25rem;
+}
+
+.add-btn {
+  background: var(--purple-main);
+  color: white;
+  border: none;
+  padding: 0.45rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(91, 75, 216, 0.25);
+  transition: all 0.15s ease;
+}
+
+.add-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+/* Mode Banner Card */
+.mode-banner-card {
+  background: linear-gradient(135deg, #F5F3FF, #EFF6FF);
+  border: 1px solid #DDD6FE;
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
+}
+
+.banner-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--purple-main);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+.mode-banner-card h4 {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.mode-banner-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Voice Visualizer Indicator */
+.voice-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: #DC2626;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+}
+
+.wave-lines {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.wave-lines span {
+  width: 3px;
+  height: 100%;
+  background: #DC2626;
+  border-radius: 2px;
+  animation: wavePulse 0.8s infinite alternate ease-in-out;
+}
+
+.wave-lines span:nth-child(2) { animation-delay: 0.15s; }
+.wave-lines span:nth-child(3) { animation-delay: 0.3s; }
+.wave-lines span:nth-child(4) { animation-delay: 0.45s; }
+.wave-lines span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes wavePulse {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+.attached-file-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.attached-file-tag button {
+  background: none;
+  border: none;
+  color: #1D4ED8;
+  cursor: pointer;
+}
+
+/* Stats Row Cards */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 1.1rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-bar {
+  height: 3px;
+  width: 28px;
+  border-radius: 2px;
+  margin-bottom: 0.85rem;
+}
+
+.bar-purple { background-color: var(--dot-purple); }
+.bar-green { background-color: var(--dot-green); }
+.bar-amber { background-color: var(--dot-orange); }
+.bar-red { background-color: var(--dot-red); }
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+/* Entries Feed Section */
+.entries-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.entry-count-badge {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: #F3F3EF;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.entries-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.entry-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.2s ease;
+}
+
+.entry-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: #D1D5DB;
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.entry-category-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.vis-indicator {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.vis-indicator.public { background: #ECFDF5; color: #059669; }
+.vis-indicator.private { background: #F3F4F6; color: #4B5563; }
+
+.entry-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.entry-card:hover .entry-actions {
+  opacity: 1;
+}
+
+.action-icon {
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.15rem 0.4rem;
+}
+
+.action-icon:hover { color: var(--text-dark); background: #F3F3EF; }
+
+.entry-text {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.48;
+}
+
+.entry-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.entry-tag {
+  background: #EFF6FF;
+  color: #2563EB;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.entry-time {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+/* Modal Overlay & Insights Card */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  width: 90%;
+  max-width: 560px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 1rem;
+}
+
+.modal-close {
+  background: #F3F4F6;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #E5E7EB;
+  color: var(--text-dark);
+}
+
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.insight-card-item {
+  background: #F9FAFB;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.insight-cat-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.insight-cat-tag.health { color: #DC2626; }
+.insight-cat-tag.finance { color: #D97706; }
+.insight-cat-tag.engineering { color: #059669; }
+
+.insight-text {
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.action-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.confidence-pill {
+  background: #F0EEFF;
+  color: var(--purple-main);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .app-layout { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* === 3-Pillar Shift Drawer === */
+.shift-btn {
+  background: linear-gradient(135deg, #5B4BD8, #8B5CF6);
+  color: white;
+  border: none;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(91, 75, 216, 0.3);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.shift-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(91, 75, 216, 0.35);
+}
+.shift-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Shift Drawer Overlay */
+.shift-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1100;
+  animation: fadeIn 0.2s ease;
+}
+
+.shift-drawer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 24px 24px 0 0;
+  padding: 2rem 2rem 2.5rem;
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.shift-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.shift-drawer-close {
+  background: #F3F4F6;
+  border: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.shift-drawer-close:hover { background: #E5E7EB; color: var(--text-dark); }
+
+.shift-context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--purple-light);
+  color: var(--purple-main);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.shift-narrative {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  border-left: 3px solid var(--purple-main);
+  padding-left: 0.85rem;
+  font-style: italic;
+}
+
+/* Pillar Cards */
+.pillars-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pillar-card {
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pillar-card.auditory  { background: var(--auditory-bg);  border-color: var(--auditory-border); }
+.pillar-card.cognitive { background: var(--cognitive-bg); border-color: var(--cognitive-border); }
+.pillar-card.actionable{ background: var(--actionable-bg);border-color: var(--actionable-border); }
+
+.pillar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pillar-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pillar-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.pillar-card.auditory  .pillar-label { color: var(--auditory-accent); }
+.pillar-card.cognitive .pillar-label { color: var(--cognitive-accent); }
+.pillar-card.actionable .pillar-label{ color: var(--actionable-accent); }
+
+.pillar-effect-tag {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.pillar-card.auditory  .pillar-effect-tag { background: #FED7AA; color: var(--auditory-accent); }
+.pillar-card.cognitive .pillar-effect-tag { background: #BFDBFE; color: var(--cognitive-accent); }
+.pillar-card.actionable .pillar-effect-tag{ background: #BBF7D0; color: var(--actionable-accent); }
+
+.pillar-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.pillar-description {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.pillar-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pillar-card.auditory  .pillar-action-link { background: var(--auditory-accent); color: white; }
+.pillar-card.cognitive .pillar-action-link { background: var(--cognitive-accent); color: white; }
+.pillar-card.actionable .pillar-action-link{ background: var(--actionable-accent); color: white; }
+.pillar-action-link:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Shift Extraction Loading State */
+.shift-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+.shift-loading-dots {
+  display: flex;
+  gap: 6px;
+}
+.shift-loading-dots span {
+  width: 8px; height: 8px;
+  background: var(--purple-main);
+  border-radius: 50%;
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+.shift-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.shift-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 class="brand-title">Thinam</h1>
+        <p class="brand-subtitle">intelligence network</p>
+      </div>
+
+      <!-- Mode / Workspace Switcher -->
+      <div class="workspace-switcher">
+        <label class="switcher-label">WORKSPACE</label>
+        <select id="modeSelect" class="workspace-select">
+          <option value="personal">👤 Personal Life Log</option>
+          <option value="team">🏢 Enterprise Team Feed</option>
+          <option value="public">🌐 Public Network (X/LinkedIn)</option>
+        </select>
+      </div>
+
+      <nav class="nav-group">
+        <a href="#" class="nav-link active" data-view="today">
+          <span class="dot dot-purple"></span> Today
+        </a>
+        <a href="#" class="nav-link" data-view="entries">
+          <span class="dot dot-gray"></span> All entries
+        </a>
+        <a href="#" class="nav-link" id="openInsightsNavLink" data-view="portfolio">
+          <span class="dot dot-blue"></span> AI Insights / Recs
+        </a>
+      </nav>
+
+      <div class="nav-section">
+        <h3 class="section-label">CATEGORIES</h3>
+        <nav class="nav-group">
+          <a href="#" class="nav-link filter-category" data-category="all">
+            <span class="dot dot-gray"></span> All Categories
+          </a>
+          <a href="#" class="nav-link filter-category" data-category="personal">
+            <span class="dot dot-green"></span> Personal / Eng
+          </a>
+          <a href="#" class="nav-link filter-category" data-category="emotion">
+            <span class="dot dot-blue"></span> Emotion / Product
+          </a>
+          <a href="#" class="nav-link filter-category" data-category="health">
+            <span class="dot dot-red"></span> Health / Design
+          </a>
+          <a href="#" class="nav-link filter-category" data-category="financial">
+            <span class="dot dot-orange"></span> Finance / Sales
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="streak-badge">
+          <span class="streak-pill">🔥 7 day streak</span>
+          <span class="streak-text">keep going!</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="content-header">
+        <div>
+          <h2 class="page-title" id="pageTitle">Personal Feed</h2>
+          <p class="page-date" id="currentDateStr">Sunday, April 26, 2026</p>
+        </div>
+
+        <div class="header-right">
+          <a href="architecture.html" style="font-size: 0.8rem; font-weight: 600; color: var(--purple-main); text-decoration: none; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);" title="View System Architecture Spec">📐 Architecture</a>
+          <a href="backend-design.html" style="font-size: 0.8rem; font-weight: 600; color: var(--purple-main); text-decoration: none; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);" title="View Backend API Spec">⚡ Backend API</a>
+          <a href="frontend-design.html" style="font-size: 0.8rem; font-weight: 600; color: var(--purple-main); text-decoration: none; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);" title="View Frontend Wireframe Spec">🎨 Frontend Spec</a>
+
+          <!-- Weather Greeting Banner -->
+          <div class="weather-widget">
+            <span class="weather-icon">🌤️</span>
+            <div class="weather-info">
+              <span class="weather-temp">72°F Sunny • San Francisco</span>
+              <span class="weather-sub">A warm day for team & personal reflection</span>
+            </div>
+          </div>
+          
+          <div class="user-avatar" title="Thillai">TN</div>
+        </div>
+      </header>
+
+      <!-- Quick Capture Box (Supports Public vs Private Visibility) -->
+      <div class="quick-capture-card">
+        <div class="capture-header-row">
+          <label class="capture-label">QUICK CAPTURE</label>
+          <span class="ai-auto-badge" title="AI automatically categorizes your input">✨ Auto-Categorizing</span>
+          
+          <!-- Visibility Switcher -->
+          <div class="visibility-toggle">
+            <button class="vis-btn active" id="visPrivate" title="Visible only to you">🔒 Private</button>
+            <button class="vis-btn" id="visPublic" title="Publish to Team or Public LinkedIn/X stream">🌐 Public</button>
+          </div>
+
+          <span class="shortcut-badge" title="Press ⌘K to quickly focus">⌘K</span>
+        </div>
+
+        <textarea id="captureText" placeholder="What did you see, learn, build, or think about today..."></textarea>
+
+        <!-- Media Attachment Bar -->
+        <div class="attachment-bar" id="attachmentBar" style="display: none;">
+          <div class="attached-file-tag" id="attachedFileTag">
+            <span id="attachedFileName"></span>
+            <button id="removeAttachedBtn">✕</button>
+          </div>
+        </div>
+
+        <div class="capture-footer">
+          <div class="media-triggers">
+            <button class="media-btn" id="voiceTrigger" title="Record Voice Standup/Note">🎙️ Voice</button>
+            <label class="media-btn" title="Upload Image">
+              🖼️ Image <input type="file" id="imageUploader" accept="image/*" style="display:none;">
+            </label>
+            <label class="media-btn" title="Upload Document">
+              📁 Document <input type="file" id="fileUploader" accept=".pdf,.docx,.txt,.csv" style="display:none;">
+            </label>
+            <span class="no-video-hint" title="Video format is not supported">🚫 No Video</span>
+          </div>
+
+          <button class="add-btn" id="addLogBtn">Add</button>
+          <button class="shift-btn" id="shiftBtn" title="AI analyzes your mood and suggests personalized music, thoughts & actions">✨ Get My Shift</button>
+        </div>
+
+        <!-- Voice Recording Indicator -->
+        <div class="voice-indicator" id="voiceIndicator" style="display: none;">
+          <div class="wave-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="voice-text">Recording voice memo... Speak clearly. Click Voice to stop.</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Mode Summary Banner (Enterprise Executive Digest or Public Portfolio) -->
+      <div class="mode-banner-card" id="modeBannerCard">
+        <div class="banner-badge">🏢 Enterprise Digest</div>
+        <h4>Team Work Log Aggregator</h4>
+        <p>18 updates logged across 4 engineering leads this week. 0 major blockers reported.</p>
+      </div>
+
+      <!-- 4 Stats Summary Cards Row -->
+      <div class="stats-row">
+        <div class="stat-card" title="Click to view weekly breakdown">
+          <div class="stat-bar bar-purple"></div>
+          <span class="stat-label">This week</span>
+          <h3 class="stat-value">18</h3>
+          <span class="stat-sub">+3 vs last week</span>
+        </div>
+
+        <div class="stat-card" title="Top logged activity domain">
+          <div class="stat-bar bar-green"></div>
+          <span class="stat-label">Top category</span>
+          <h3 class="stat-value">Engineering</h3>
+          <span class="stat-sub">9 updates (50%)</span>
+        </div>
+
+        <div class="stat-card" title="Logged spending or budget">
+          <div class="stat-bar bar-amber"></div>
+          <span class="stat-label">Spent / Budget</span>
+          <h3 class="stat-value">$142</h3>
+          <span class="stat-sub">vs $200 avg</span>
+        </div>
+
+        <div class="stat-card" id="recsStatCard" title="Memory & AI Recommendations">
+          <div class="stat-bar bar-red"></div>
+          <span class="stat-label">Network Recs</span>
+          <h3 class="stat-value">4</h3>
+          <span class="stat-sub">2 peers connected</span>
+        </div>
+      </div>
+
+      <!-- Entries Section -->
+      <section class="entries-section">
+        <div class="feed-header">
+          <h3 class="section-title" id="feedSectionTitle">Today's entries</h3>
+          <span class="entry-count-badge">3 entries logged</span>
+        </div>
+
+        <div class="entries-feed" id="entriesFeed">
+
+          <!-- Entry 1: Public Build-in-Public / Eng -->
+          <article class="entry-card" data-category="health">
+            <div class="entry-header">
+              <span class="dot dot-red"></span>
+              <span class="entry-category-label">ENGINEERING & HEALTH</span>
+              <span class="vis-indicator public">🌐 Public</span>
+              <div class="entry-actions">
+                <button class="action-icon" title="Bookmark">🔖</button>
+                <button class="action-icon" title="Share on LinkedIn/X">🔗 Share</button>
+              </div>
+            </div>
+            <p class="entry-text">Recorded voice standup: Finished Next.js 15 migration and took a 20 minute walk to clear my head!</p>
+            <div class="entry-tags">
+              <span class="entry-tag">BuildInPublic</span>
+              <span class="entry-tag">Nextjs</span>
+              <span class="entry-time">9:14 am</span>
+            </div>
+          </article>
+
+          <!-- Entry 2: Team Finance / OCR -->
+          <article class="entry-card" data-category="financial">
+            <div class="entry-header">
+              <span class="dot dot-orange"></span>
+              <span class="entry-category-label">TEAM EXPENSE</span>
+              <span class="vis-indicator private">🏢 Workspace</span>
+              <div class="entry-actions">
+                <button class="action-icon" title="Bookmark">🔖</button>
+                <button class="action-icon" title="More">•••</button>
+              </div>
+            </div>
+            <p class="entry-text">Software license receipt snapshot. 🔍 <strong>OCR:</strong> Cloud Server License — Total $45.20.</p>
+            <div class="entry-tags">
+              <span class="entry-tag">Expenses</span>
+              <span class="entry-tag">Approved</span>
+              <span class="entry-time">10:30 am</span>
+            </div>
+          </article>
+
+          <!-- Entry 3: Public Thought / LinkedIn style -->
+          <article class="entry-card" data-category="personal">
+            <div class="entry-header">
+              <span class="dot dot-green"></span>
+              <span class="entry-category-label">TECH LEARNING</span>
+              <span class="vis-indicator public">🌐 Public (LinkedIn)</span>
+              <div class="entry-actions">
+                <button class="action-icon" title="Bookmark">🔖</button>
+                <button class="action-icon" title="Share">🔗</button>
+              </div>
+            </div>
+            <p class="entry-text">React Server Components allow async data fetching at component level — can replace some API route patterns cleanly.</p>
+            <div class="entry-tags">
+              <span class="entry-tag">React</span>
+              <span class="entry-tag">Frontend Architecture</span>
+              <span class="entry-time">11:30 am</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- 3-Pillar Shift Drawer -->
+  <div class="shift-overlay" id="shiftOverlay" style="display: none;">
+    <div class="shift-drawer" id="shiftDrawer">
+      <div class="shift-drawer-header">
+        <div>
+          <div class="shift-context-chip" id="shiftContextChip">✨ SHIFT ENGINE</div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-top: 0.3rem;">Your Personalized Shift</h3>
+        </div>
+        <button class="shift-drawer-close" id="shiftDrawerClose">✕</button>
+      </div>
+
+      <!-- Loading State -->
+      <div class="shift-loading" id="shiftLoading">
+        <div class="shift-loading-dots"><span></span><span></span><span></span></div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Analyzing your state &amp; searching curated library...</p>
+      </div>
+
+      <!-- Rendered Content -->
+      <div id="shiftContent" style="display: none; flex-direction: column; gap: 1.5rem;">
+        <p class="shift-narrative" id="shiftNarrative"></p>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+      <script>
+// Thinam Personal, Enterprise & Social Intelligence JavaScript
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Update current date string
+  const currentDateStr = document.getElementById('currentDateStr');
+  if (currentDateStr) {
+    const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+    currentDateStr.textContent = new Date().toLocaleDateString('en-US', options);
+  }
+
+  // --- Workspace Mode Selector ---
+  const modeSelect = document.getElementById('modeSelect');
+  const pageTitle = document.getElementById('pageTitle');
+  const modeBannerCard = document.getElementById('modeBannerCard');
+  const feedSectionTitle = document.getElementById('feedSectionTitle');
+
+  if (modeSelect) {
+    modeSelect.addEventListener('change', (e) => {
+      const mode = e.target.value;
+      if (mode === 'team') {
+        pageTitle.textContent = '🏢 Enterprise Team Feed';
+        feedSectionTitle.textContent = "Today's Team Updates";
+        modeBannerCard.innerHTML = `
+          <div class="banner-badge">🏢 Enterprise Digest</div>
+          <h4>Team Work Log Aggregator</h4>
+          <p>18 updates logged across 4 engineering leads this week. 0 major blockers reported.</p>
+        `;
+      } else if (mode === 'public') {
+        pageTitle.textContent = '🌐 Public Network (X / LinkedIn)';
+        feedSectionTitle.textContent = "Public Build-in-Public Stream";
+        modeBannerCard.innerHTML = `
+          <div class="banner-badge">🌐 Social Proof of Work</div>
+          <h4>LinkedIn &amp; X Portfolio Engine</h4>
+          <p>Your monthly accomplishment digest is ready! 14 verified milestones logged in April.</p>
+        `;
+      } else {
+        pageTitle.textContent = '👤 Personal Feed';
+        feedSectionTitle.textContent = "Today's entries";
+        modeBannerCard.innerHTML = `
+          <div class="banner-badge">🧠 Daily Intelligence</div>
+          <h4>Personal Reflection Engine</h4>
+          <p>You've logged 3 updates today with a positive emotional tone &amp; steady productivity.</p>
+        `;
+      }
+    });
+  }
+
+  // --- Public vs Private Visibility Toggle ---
+  const visPrivate = document.getElementById('visPrivate');
+  const visPublic = document.getElementById('visPublic');
+  let currentVisibility = 'private';
+
+  if (visPrivate && visPublic) {
+    visPrivate.addEventListener('click', () => {
+      visPrivate.classList.add('active');
+      visPublic.classList.remove('active');
+      currentVisibility = 'private';
+    });
+    visPublic.addEventListener('click', () => {
+      visPublic.classList.add('active');
+      visPrivate.classList.remove('active');
+      currentVisibility = 'public';
+    });
+  }
+
+  // --- Keyboard Shortcut ⌘K ---
+  const captureText = document.getElementById('captureText');
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      if (captureText) captureText.focus();
+    }
+  });
+
+  // --- Voice Trigger Simulation ---
+  const voiceTrigger = document.getElementById('voiceTrigger');
+  const voiceIndicator = document.getElementById('voiceIndicator');
+  let isRecording = false;
+
+  if (voiceTrigger) {
+    voiceTrigger.addEventListener('click', () => {
+      isRecording = !isRecording;
+      if (isRecording) {
+        voiceIndicator.style.display = 'flex';
+        voiceTrigger.style.background = '#FEE2E2';
+        voiceTrigger.style.color = '#DC2626';
+      } else {
+        voiceIndicator.style.display = 'none';
+        voiceTrigger.style.background = 'none';
+        voiceTrigger.style.color = 'inherit';
+        if (!captureText.value) {
+          captureText.value = "Recorded voice standup: Finished Next.js 15 migration and took a 20 minute walk outside!";
+        }
+      }
+    });
+  }
+
+  // --- Image & File Attachments ---
+  const imageUploader = document.getElementById('imageUploader');
+  const fileUploader = document.getElementById('fileUploader');
+  const attachmentBar = document.getElementById('attachmentBar');
+  const attachedFileName = document.getElementById('attachedFileName');
+  const removeAttachedBtn = document.getElementById('removeAttachedBtn');
+  let attachedFile = null;
+
+  if (imageUploader) {
+    imageUploader.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.type.startsWith('video/')) {
+          alert('🚫 Video format is not supported to keep capture fast & intimate!');
+          return;
+        }
+        attachedFile = { name: file.name, type: 'image' };
+        attachedFileName.textContent = `🖼️ Image: ${file.name} (OCR Ready)`;
+        attachmentBar.style.display = 'block';
+      }
+    });
+  }
+
+  if (fileUploader) {
+    fileUploader.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        attachedFile = { name: file.name, type: 'file' };
+        attachedFileName.textContent = `📁 Document: ${file.name}`;
+        attachmentBar.style.display = 'block';
+      }
+    });
+  }
+
+  if (removeAttachedBtn) {
+    removeAttachedBtn.addEventListener('click', () => {
+      attachedFile = null;
+      attachmentBar.style.display = 'none';
+    });
+  }
+
+  // --- Automatic AI Categorizer Function ---
+  function autoCategorizeInput(text, file) {
+    const lower = (text + ' ' + (file ? file.name : '')).toLowerCase();
+    if (lower.includes('walk') || lower.includes('run') || lower.includes('health') || lower.includes('workout') || lower.includes('sleep') || lower.includes('gym')) return 'health';
+    if (lower.includes('$') || lower.includes('dollar') || lower.includes('receipt') || lower.includes('bought') || lower.includes('expense') || lower.includes('cost') || lower.includes('budget') || lower.includes('grocery')) return 'financial';
+    if (lower.includes('feel') || lower.includes('happy') || lower.includes('mood') || lower.includes('sad') || lower.includes('excited') || lower.includes('anxious') || lower.includes('calm')) return 'emotion';
+    return 'personal';
+  }
+
+  // --- Add Entry Button ---
+  const addLogBtn = document.getElementById('addLogBtn');
+  const entriesFeed = document.getElementById('entriesFeed');
+
+  if (addLogBtn) {
+    addLogBtn.addEventListener('click', () => {
+      const content = captureText.value.trim() || (attachedFile ? `Captured ${attachedFile.type}: ${attachedFile.name}` : "Quick log captured.");
+      const finalCategory = autoCategorizeInput(content, attachedFile);
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+      const tagMap = {
+        personal:  { label: 'PERSONAL / TECH',   dot: 'dot-green',  tag1: 'Engineering',  tag2: 'BuildInPublic' },
+        emotion:   { label: 'EMOTION & MOOD',     dot: 'dot-blue',   tag1: 'Mindset',      tag2: 'Product' },
+        health:    { label: 'HEALTH & WELLNESS',  dot: 'dot-red',    tag1: 'Health',       tag2: 'Vitality' },
+        financial: { label: 'FINANCE / EXPENSE',  dot: 'dot-orange', tag1: 'Expenses',     tag2: 'Approved' }
+      };
+      const meta = tagMap[finalCategory] || tagMap.personal;
+      const visTag = currentVisibility === 'public'
+        ? '<span class="vis-indicator public">🌐 Public</span>'
+        : '<span class="vis-indicator private">🔒 Private</span>';
+      const card = document.createElement('article');
+      card.className = 'entry-card';
+      card.setAttribute('data-category', finalCategory);
+      card.innerHTML = `
+        <div class="entry-header">
+          <span class="dot ${meta.dot}"></span>
+          <span class="entry-category-label">${meta.label}</span>
+          ${visTag}
+          <div class="entry-actions">
+            <button class="action-icon" title="Bookmark">🔖</button>
+            <button class="action-icon" title="Share on X/LinkedIn">🔗 Share</button>
+          </div>
+        </div>
+        <p class="entry-text">${escapeHtml(content)}</p>
+        <div class="entry-tags">
+          <span class="entry-tag">${meta.tag1}</span>
+          <span class="entry-tag">${meta.tag2}</span>
+          <span class="entry-time">${timeStr}</span>
+        </div>
+      `;
+      entriesFeed.insertBefore(card, entriesFeed.firstChild);
+      captureText.value = '';
+      attachedFile = null;
+      attachmentBar.style.display = 'none';
+      if (isRecording) {
+        isRecording = false;
+        voiceIndicator.style.display = 'none';
+        voiceTrigger.style.background = 'none';
+        voiceTrigger.style.color = 'inherit';
+      }
+      addLogBtn.textContent = 'Captured! ✨';
+      setTimeout(() => { addLogBtn.textContent = 'Add'; }, 1500);
+    });
+  }
+
+  // --- Sidebar Category Filtering ---
+  const filterLinks = document.querySelectorAll('.filter-category');
+  filterLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      filterLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      const cat = link.getAttribute('data-category');
+      document.querySelectorAll('.entry-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.getAttribute('data-category') === cat) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // ==============================================
+  // === 3-PILLAR SHIFT ENGINE ===
+  // ==============================================
+
+  // Simulated curated resource library (mock for pgvector search)
+  const SHIFT_LIBRARY = {
+    auditory: {
+      financial:       { effect: 'Cathartic Release',     title: 'Solar Power — Lorde',              desc: 'Lorde\'s warm, escapist anthems signal a mental break from financial pressure. Let your nervous system exhale.', url: 'https://open.spotify.com/track/3OGFEQQGS95wTOYe9hWDJz' },
+      sleep:           { effect: 'Delta Wave',            title: '528Hz Sleep & Restoration',        desc: 'Binaural delta frequency track clinically linked to reduced cortisol and deeper non-REM sleep stages. Best with headphones.', url: 'https://www.youtube.com/results?search_query=528hz+sleep' },
+      time_management: { effect: 'Focus / Flow State',   title: 'Lofi Chill Beats – Study Mix',     desc: 'Steady-tempo instrumental beats keep your prefrontal cortex engaged without the distraction of lyrics.', url: 'https://open.spotify.com/playlist/0vvXsWCC9xrXsKd4eZs6e1' },
+      emotion:         { effect: 'Mood Elevation',        title: 'Good Days — SZA',                  desc: 'Warm R&B with affirmative lyrics that gently shift emotional framing without forcing false positivity.', url: 'https://open.spotify.com/track/3YQKmKGau1PzlVlkL1iodx' },
+      health:          { effect: 'Energizing Rhythm',     title: 'Running Up That Hill — Kate Bush', desc: 'A driving tempo and emotional depth that synchronizes well with physical movement and internal motivation.', url: 'https://open.spotify.com/track/75FEaRjZTKLhTrFGsfMUXR' },
+      work:            { effect: 'Deep Work / Focus',     title: 'Brain.fm Focus Session',           desc: 'AI-generated functional music designed to reduce mind-wandering and sustain attention spans up to 2 hours.', url: 'https://www.brain.fm' }
+    },
+    cognitive: {
+      financial:       { frame: 'Stoic Resilience',       title: 'The Dichotomy of Control',         desc: '"Make the best use of what is in your power, and take the rest as it happens." — Epictetus. Financial storms are external events. Your response is always internal and always yours.' },
+      sleep:           { frame: 'Behavioral Science',     title: 'Sleep is a Skill, Not a Luxury',   desc: 'Modern sleep science confirms: one consolidated 90-minute sleep cycle restores more cognitive function than four fragmented hours. Prioritizing rest is a high-leverage decision, not a weakness.' },
+      time_management: { frame: 'Cognitive Reframe',      title: 'You Don\'t Have a Time Problem',   desc: '"It is not that we have a short time to live, but that we waste a good deal of it." — Seneca. Audit what occupies your attention, not your calendar.' },
+      emotion:         { frame: 'Acceptance Therapy (ACT)',title: 'Emotions Are Not Facts',           desc: 'Feelings are transient data points — not permanent realities. Observing an emotion without fusing with it is the single most powerful tool in emotional regulation.' },
+      health:          { frame: 'Behavioral Design',      title: 'Your Body is Your Primary Asset',  desc: 'Ancient wisdom meets modern neuroscience: aerobic movement for 20 minutes produces more BDNF (brain-derived neurotrophic factor) than most cognitive-enhancing supplements.' },
+      work:            { frame: 'Deep Work Principle',    title: 'Attention is Your Most Scarce Resource', desc: 'Cal Newport: "The ability to perform deep work is becoming increasingly rare at exactly the same time it is becoming increasingly valuable." Guard it fiercely.' }
+    },
+    actionable: {
+      financial:       { type: '5-Min Audit',             title: 'Cancel One Unused Subscription',   desc: 'Open your bank app. Find one subscription you haven\'t used this month. Cancel it now. Micro-wins against financial fog restore your sense of agency immediately.', time: '5 minutes' },
+      sleep:           { type: 'NSDR Protocol',           title: '10-Min Non-Sleep Deep Rest',       desc: 'Dr. Andrew Huberman\'s NSDR protocol: lie down, close your eyes, and listen to a guided 10-minute body scan. Measurably restores dopamine and cognitive clarity without requiring full sleep.', time: '10 minutes' },
+      time_management: { type: 'Pomodoro Block',          title: 'Start a Single-Task Pomodoro Now', desc: 'Pick your one most important task. Set a 25-minute timer. Close all other tabs. Do only that. The first Pomodoro always breaks the paralysis — start it right now.', time: '25 minutes' },
+      emotion:         { type: 'Grounding Practice',      title: '5-4-3-2-1 Sensory Grounding',      desc: 'Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This technique immediately activates your parasympathetic nervous system and reduces acute anxiety.', time: '3 minutes' },
+      health:          { type: 'Movement Micro-Action',   title: 'Take a 10-Min Walk Outside',       desc: 'A 10-minute outdoor walk (especially in morning sunlight) triggers dopamine, serotonin, and endorphin release simultaneously. It is the highest ROI health action you can take right now.', time: '10 minutes' },
+      work:            { type: 'Eisenhower Matrix',       title: 'Prioritize Your Top 3 Tasks',      desc: 'Write down everything on your mental plate. Circle the one task that, if completed, would make everything else easier or irrelevant. Start there.', time: '5 minutes' }
+    }
+  };
+
+  // Simulated LLM Mood & Domain Extraction (Structured Output)
+  function extractMoodAndDomain(text) {
+    const t = text.toLowerCase();
+    let mood = 'calm', domain = 'work', intensity = 4;
+
+    // Mood detection
+    if (/overwhelm|drown|too much|can't cope|breaking|exhausted/.test(t))  { mood = 'overwhelmed'; intensity = 8; }
+    else if (/anxious|anxiet|stress|nerv|panic|worry|worried/.test(t))     { mood = 'anxious';     intensity = 7; }
+    else if (/tired|exhaust|sleep|can't sleep|restless|fatigue/.test(t))   { mood = 'exhausted';   intensity = 7; }
+    else if (/frustrated|frustrat|stuck|blocked|annoyed|anger/.test(t))    { mood = 'frustrated';  intensity = 6; }
+    else if (/proud|accomplished|crushed it|nailed|amazing|great/.test(t)) { mood = 'proud';       intensity = 3; }
+    else if (/sad|depress|hopeless|alone|lonely|grief/.test(t))             { mood = 'sad';         intensity = 7; }
+    else if (/happy|excited|joy|thrilled|grateful|love/.test(t))           { mood = 'hopeful';     intensity = 2; }
+
+    // Domain detection
+    if (/\$|rent|budget|money|debt|financ|broke|income|salary|expense|subscri/.test(t))    domain = 'financial';
+    else if (/sleep|bed|wake|insomnia|rest|tired|fatigue|nap/.test(t))                     domain = 'sleep';
+    else if (/deadline|time|schedul|meeting|procrastinat|pomodoro|focus|backlog/.test(t))  domain = 'time_management';
+    else if (/feel|emotion|sad|happy|mood|anxious|depress|mental/.test(t))                 domain = 'emotion';
+    else if (/walk|gym|workout|run|health|diet|exercise|body|pain/.test(t))                domain = 'health';
+    else if (/work|project|sprint|code|bug|client|team|deliverable/.test(t))               domain = 'work';
+
+    return { mood, domain, intensity };
+  }
+
+  const SYNTHESIS_NARRATIVES = {
+    financial:       (mood, i) => `You're navigating financial pressure right now ${i >= 7 ? '— and it\'s hitting hard' : ''}. These resources are sequenced to first calm your nervous system through sound, then shift your internal lens from scarcity to agency, and finally give you one concrete financial micro-win to execute immediately.`,
+    sleep:           (mood, i) => `Sleep deprivation compounds almost every other challenge. Your mind needs restoration before strategy. This sequence prioritizes physiological recovery first, then a mindset reframe around rest as a performance tool, followed by a proven 10-minute NSDR protocol you can do right now.`,
+    time_management: (mood, i) => `Time pressure creates cognitive tunnel vision. These recommendations are designed to shift you from reactive overwhelm to single-point focus — starting with ambient sound to enter flow, a philosophical reframe on attention, and a concrete 25-minute Pomodoro block to break the paralysis.`,
+    emotion:         (mood, i) => `Emotional weight deserves acknowledgment before action. This set begins with music that meets you where you are (not where you 'should' be), followed by a grounding thought on the impermanence of feelings, and a sensory exercise that activates your parasympathetic response within 3 minutes.`,
+    health:          (mood, i) => `Your body is trying to tell you something. These recommendations work with your physiology rather than against it — energizing music for motivation, a reframe on movement as neuroscience rather than discipline, and a simple 10-minute outdoor action that is biochemically the highest-ROI investment you can make right now.`,
+    work:            (mood, i) => `Work pressure fragments focus. This sequence guides you from diffuse anxiety into concentrated action — using focused instrumental music to anchor attention, a perspective shift from busyness to depth, and a structured task-prioritization method to identify your single most leveraged next step.`
+  };
+
+  // Open & Render Shift Drawer
+  const shiftBtn = document.getElementById('shiftBtn');
+  const shiftOverlay = document.getElementById('shiftOverlay');
+  const shiftDrawerClose = document.getElementById('shiftDrawerClose');
+  const shiftContextChip = document.getElementById('shiftContextChip');
+  const shiftNarrative = document.getElementById('shiftNarrative');
+  const shiftLoading = document.getElementById('shiftLoading');
+  const shiftContent = document.getElementById('shiftContent');
+  const pillarsGrid = document.getElementById('pillarsGrid');
+
+  function openShiftDrawer() {
+    const text = (captureText ? captureText.value.trim() : '') ||
+      'I feel overwhelmed and anxious about my finances and I cannot sleep properly.';
+
+    shiftOverlay.style.display = 'flex';
+    shiftLoading.style.display = 'flex';
+    shiftContent.style.display = 'none';
+    pillarsGrid.innerHTML = '';
+
+    // Simulate LLM extraction latency (1.4s)
+    setTimeout(() => {
+      const { mood, domain, intensity } = extractMoodAndDomain(text);
+      const aud = SHIFT_LIBRARY.auditory[domain]   || SHIFT_LIBRARY.auditory.work;
+      const cog = SHIFT_LIBRARY.cognitive[domain]  || SHIFT_LIBRARY.cognitive.work;
+      const act = SHIFT_LIBRARY.actionable[domain] || SHIFT_LIBRARY.actionable.work;
+
+      // Update context chip
+      const moodEmoji = { overwhelmed:'😤', anxious:'😰', exhausted:'😴', frustrated:'😤', proud:'🌟', sad:'😢', hopeful:'🌱', calm:'😌' };
+      shiftContextChip.innerHTML = `${moodEmoji[mood] || '✨'} ${mood.toUpperCase()} · ${domain.toUpperCase().replace('_',' ')} · Intensity ${intensity}/10`;
+
+      // Synthesis narrative
+      const narrativeFn = SYNTHESIS_NARRATIVES[domain] || SYNTHESIS_NARRATIVES.work;
+      shiftNarrative.textContent = narrativeFn(mood, intensity);
+
+      // Render pillar cards
+      pillarsGrid.innerHTML = `
+        <!-- Auditory Shift -->
+        <div class="pillar-card auditory">
+          <div class="pillar-header">
+            <span class="pillar-icon">🎵</span>
+            <span class="pillar-label">Auditory Shift</span>
+            <span class="pillar-effect-tag">${aud.effect}</span>
+          </div>
+          <div class="pillar-title">${aud.title}</div>
+          <p class="pillar-description">${aud.desc}</p>
+          <a href="${aud.url}" target="_blank" rel="noopener" class="pillar-action-link">▶ Listen Now</a>
+        </div>
+
+        <!-- Cognitive Shift -->
+        <div class="pillar-card cognitive">
+          <div class="pillar-header">
+            <span class="pillar-icon">💡</span>
+            <span class="pillar-label">Cognitive Shift</span>
+            <span class="pillar-effect-tag">${cog.frame}</span>
+          </div>
+          <div class="pillar-title">${cog.title}</div>
+          <p class="pillar-description">${cog.desc}</p>
+        </div>
+
+        <!-- Actionable Shift -->
+        <div class="pillar-card actionable">
+          <div class="pillar-header">
+            <span class="pillar-icon">🛠</span>
+            <span class="pillar-label">Actionable Shift</span>
+            <span class="pillar-effect-tag">${act.type} · ${act.time}</span>
+          </div>
+          <div class="pillar-title">${act.title}</div>
+          <p class="pillar-description">${act.desc}</p>
+          <button class="pillar-action-link" onclick="this.textContent='✅ Done!'; this.disabled=true;">✓ Start Now</button>
+        </div>
+      `;
+
+      shiftLoading.style.display = 'none';
+      shiftContent.style.display = 'flex';
+    }, 1400);
+  }
+
+  function closeShiftDrawer() {
+    shiftOverlay.style.display = 'none';
+  }
+
+  if (shiftBtn)          shiftBtn.addEventListener('click', openShiftDrawer);
+  if (shiftDrawerClose)  shiftDrawerClose.addEventListener('click', closeShiftDrawer);
+  if (shiftOverlay) {
+    shiftOverlay.addEventListener('click', (e) => {
+      if (e.target === shiftOverlay) closeShiftDrawer();
+    });
+  }
+
+  // Also wire up the "AI Insights / Recs" nav link to open the shift drawer
+  const openInsightsNavLink = document.getElementById('openInsightsNavLink');
+  if (openInsightsNavLink) {
+    openInsightsNavLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      openShiftDrawer();
+    });
+  }
+
+  // Wire up the network recs stat card
+  const recsStatCard = document.getElementById('recsStatCard');
+  if (recsStatCard) {
+    recsStatCard.addEventListener('click', openShiftDrawer);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    })[m]);
+  }
+
+});
+  </script>
+</body>
+</html>    return str.replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    })[m]);
+  }
+
+});
+  </script>
+</body>
+</html>

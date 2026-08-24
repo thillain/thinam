@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinam | MVP System Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --border-light: #e5e7eb;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --purple-main: #6366f1;
+      --radius-card: 12px;
+      --shadow-subtle: 0 4px 6px -1px rgba(0,0,0,0.05);
+      --font-sans: 'Inter', sans-serif;
+    }
+    
+    body { font-family: var(--font-sans); background: #f9fafb; display: block; padding: 0; margin: 0; }
+
+    .arch-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .arch-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.5rem;
+    }
+
+    .arch-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .arch-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Diagram Box */
+    .diagram-card {
+      background: #1E1E2E;
+      color: #CDD6F4;
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      border: 1px solid #313244;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+
+    .diagram-title {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #A6ADC8;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Code Blocks */
+    .code-block {
+      background: #181825;
+      color: #A6E3A1;
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.6;
+      border: 1px solid #313244;
+      margin-bottom: 2rem;
+    }
+
+    .sql-keyword { color: #F38BA8; font-weight: 600; }
+    .sql-type { color: #89B4FA; }
+    .sql-string { color: #A6E3A1; }
+    .sql-comment { color: #6C7086; font-style: italic; }
+
+    .nav-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 2rem;
+    }
+
+    .back-link {
+      color: var(--purple-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar-top">
+    <div class="brand">
+      <h1 class="brand-title" style="font-size: 1.2rem; margin: 0; color: var(--text-dark);">Thinam MVP Architecture</h1>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="backend-design.html" style="color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 0.88rem; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">⚡ Backend Specs</a>
+      <a href="frontend-design.html" style="color: var(--purple-main); text-decoration: none; font-weight: 600; font-size: 0.88rem; background: var(--purple-light); padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">🎨 Frontend Specs</a>
+      <a href="thinam-mock.html" class="back-link" style="background: var(--purple-main); color: white; padding: 0.4rem 0.85rem; border-radius: var(--radius-pill);">← Live App Prototype</a>
+    </div>
+  </div>
+
+  <div class="arch-container">
+
+    <!-- Header -->
+    <header class="arch-header">
+      <h1 class="arch-title">Thinam First Cut (MVP) Architecture</h1>
+      <p class="arch-subtitle">Streamlined technical specification focused purely on the single-player Voice & Text experience.</p>
+    </header>
+
+    <!-- Topology -->
+    <section>
+      <h2 class="section-heading">1. End-to-End Component Topology</h2>
+      <div class="diagram-card">
+        <div class="diagram-title">⚡ High-Level MVP Flow</div>
+        <pre class="mermaid">
+flowchart TB
+    subgraph ClientLayer["1. Client Application Layer (Next.js)"]
+        UI_Capture["Zero-Friction Capture Box<br/>(Voice, Text)"]
+    end
+
+    subgraph GatewayLayer["2. API Gateway & Security"]
+        Gateway["API Gateway<br/>(/api/v1/*)"]
+        Auth["NextAuth (Google/GitHub)"]
+    end
+
+    subgraph IngestionLayer["3. Ingestion Engines"]
+        AudioProc["Voice Engine<br/>(MediaRecorder API)"]
+        TextProc["Text Ingestor"]
+    end
+
+    subgraph IntelligenceLayer["4. Thinam AI Engine"]
+        LLM_Classifier["Auto-Categorizer<br/>(4 Core Domains)"]
+    end
+
+    subgraph DataLayer["5. Storage Engine"]
+        PostgreSQL[("PostgreSQL<br/>(Relational DB)")]
+        ObjectStore[("S3 / MinIO<br/>(Audio Storage)")]
+    end
+
+    subgraph ExternalAPIs["6. External APIs"]
+        WhisperAPI["OpenAI Whisper API"]
+        OpenAI_API["OpenAI GPT-4o API"]
+    end
+
+    UI_Capture --> Gateway
+    Gateway --> Auth
+
+    Auth --> AudioProc
+    Auth --> TextProc
+
+    AudioProc --> WhisperAPI
+    TextProc --> LLM_Classifier
+    WhisperAPI --> LLM_Classifier
+
+    LLM_Classifier --> OpenAI_API
+    OpenAI_API --> PostgreSQL
+    AudioProc --> ObjectStore
+        </pre>
+      </div>
+    </section>
+
+    <!-- Core Database Schemas -->
+    <section>
+      <h2 class="section-heading">2. Simplified Database Schema</h2>
+      
+      <div class="diagram-card" style="margin-bottom: 1.5rem;">
+        <div class="diagram-title">🗄️ Database ERD (PostgreSQL)</div>
+        <pre class="mermaid">
+erDiagram
+    USERS ||--o{ LOG_ENTRIES : "creates"
+
+    USERS {
+        uuid id PK
+        string email
+        string name
+        timestamp created_at
+    }
+
+    LOG_ENTRIES {
+        uuid id PK
+        uuid user_id FK
+        string raw_type
+        text raw_content
+        text media_url
+        string primary_domain
+        string sentiment
+        text ai_summary
+        text_array tags
+        timestamp created_at
+    }
+        </pre>
+      </div>
+
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text-dark);">Simplified Log Entry Table (`log_entries`)</h4>
+      <div class="code-block">
+<span class="sql-keyword">CREATE TABLE</span> log_entries (
+    id <span class="sql-type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    user_id <span class="sql-type">UUID REFERENCES</span> users(id) <span class="sql-keyword">ON DELETE CASCADE</span>,
+    raw_type <span class="sql-type">VARCHAR(50) NOT NULL</span>, <span class="sql-comment">-- 'text', 'audio'</span>
+    raw_content <span class="sql-type">TEXT</span>,               <span class="sql-comment">-- Transcribed speech or raw text</span>
+    media_url <span class="sql-type">TEXT</span>,                 <span class="sql-comment">-- S3 asset URL</span>
+    primary_domain <span class="sql-type">VARCHAR(50)</span>,     <span class="sql-comment">-- 'personal', 'emotion', 'health', 'financial'</span>
+    sentiment <span class="sql-type">VARCHAR(50)</span>,          <span class="sql-comment">-- 'positive', 'neutral', 'reflective', 'anxious'</span>
+    ai_summary <span class="sql-type">TEXT</span>,                <span class="sql-comment">-- High-level 1-sentence summary</span>
+    tags <span class="sql-type">TEXT[]</span>,                    <span class="sql-comment">-- Array of string tags</span>
+    created_at <span class="sql-type">TIMESTAMP WITH TIME ZONE DEFAULT</span> CURRENT_TIMESTAMP
+);
+      </div>
+    </section>
+
+    <!-- Ingestion Pipeline -->
+    <section>
+      <h2 class="section-heading">3. MVP Ingestion Pipeline</h2>
+      
+      <div class="diagram-card" style="margin-bottom: 1.5rem;">
+        <div class="diagram-title">🎙️ Pipeline 1: Voice Note Processing Stream</div>
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User
+    participant WebClient as Next.js Client
+    participant Storage as S3 Storage
+    participant Whisper as OpenAI Whisper API
+    participant LLM as GPT-4o Classifier
+    participant DB as PostgreSQL
+
+    User->>WebClient: Click Record & Speak Audio Note
+    WebClient->>WebClient: Capture Audio Stream (MediaRecorder API)
+    WebClient->>Storage: Upload WebM Audio File
+    Storage-->>WebClient: Return media_url
+    WebClient->>Whisper: Send Audio File (/v1/audio/transcriptions)
+    Whisper-->>WebClient: Return Transcribed Text
+    WebClient->>LLM: Send Transcribed Text + Media URL
+    LLM->>LLM: Extract Domain, Sentiment, Summary & Tags
+    LLM->>DB: Store Log Record
+    DB-->>WebClient: Return Created Entry Record
+    WebClient-->>User: Render Interactive Log Card
+        </pre>
+      </div>
+    </section>
+
+    <!-- Deployment Topology -->
+    <section style="margin-bottom: 2rem;">
+      <h2 class="section-heading">4. Cloud Infrastructure</h2>
+      <div class="diagram-card">
+        <div class="diagram-title">☁️ Deployment Topology</div>
+        <pre class="mermaid">
+flowchart TB
+    subgraph Edge["1. Edge CDN"]
+        Vercel["Vercel CDN"]
+    end
+
+    subgraph Compute["2. Compute"]
+        NextServer["Next.js Serverless Functions"]
+    end
+
+    subgraph DataStore["3. Managed Data Tier"]
+        DB[("Supabase (PostgreSQL)")]
+        S3[("AWS S3 (Audio Assets)")]
+    end
+
+    subgraph ExtServices["4. External Services"]
+        OpenAI["OpenAI API"]
+    end
+
+    Vercel --> NextServer
+    NextServer --> DB
+    NextServer --> S3
+    NextServer --> OpenAI
+        </pre>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { fontFamily: 'Inter' } });
+  </script>
+</body>
+</html>

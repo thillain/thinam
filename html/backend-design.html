@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinam | Backend Design & API Specification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root {
+      --bg-app: #FAFAF7;
+      --border-light: #EBEBE6;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --purple-main: #5B4BD8;
+      --purple-light: #F0EEFF;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--bg-app); color: var(--text-dark); line-height: 1.5; }
+
+    .doc-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.5rem;
+    }
+
+    .doc-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .doc-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .nav-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-link-btn {
+      color: var(--purple-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: var(--purple-light);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link-btn:hover {
+      background: #EDE9FE;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .endpoint-card {
+      background: white;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .endpoint-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .http-badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .http-post { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .http-get { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+
+    .endpoint-path {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .code-block {
+      background: #181825;
+      color: #CDD6F4;
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      line-height: 1.6;
+      border: 1px solid #313244;
+      margin-top: 0.75rem;
+    }
+
+    .json-key { color: #89B4FA; }
+    .json-string { color: #A6E3A1; }
+    .json-number { color: #FAB387; }
+    .json-boolean { color: #F38BA8; }
+    .comment { color: #6C7086; font-style: italic; }
+
+    .param-list {
+      margin: 0.75rem 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .param-list code {
+      font-family: 'Fira Code', monospace;
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: #7C3AED;
+    }
+  </style>
+</head>
+<body style="display: block; padding: 0;">
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar-top">
+    <div class="brand">
+      <h1 class="brand-title" style="font-size: 1.2rem;">Thinam Backend Design</h1>
+    </div>
+    <div class="nav-links">
+      <a href="architecture.html" class="nav-link-btn">📐 Architecture Specs</a>
+      <a href="frontend-design.html" class="nav-link-btn">🎨 Frontend Specs</a>
+      <a href="thinam-mock.html" class="nav-link-btn" style="background: var(--purple-main); color: white;">← Live App Prototype</a>
+    </div>
+  </div>
+
+  <div class="doc-container">
+
+    <!-- Header -->
+    <header class="doc-header">
+      <h1 class="doc-title">Thinam Backend Design & API Specification</h1>
+      <p class="doc-subtitle">High-performance REST & Event-Driven AI Service API routes, multi-modal payload schemas, and classifier prompt templates.</p>
+    </header>
+
+    <!-- 1. Executive Vision -->
+    <section>
+      <h2 class="section-heading">1. Executive Vision</h2>
+      <div class="endpoint-card">
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+          The <strong>Thinam Backend</strong> is a high-performance REST & Event-Driven AI Service built with Next.js API Routes / Node.js. It handles multi-modal data ingestion (Audio, Text, OCR Images, Documents - Video explicitly excluded), automated AI categorization, location weather integration, team executive digests, and predictive recommendations.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. API Endpoint Specification -->
+    <section>
+      <h2 class="section-heading">2. API Endpoint Specification</h2>
+
+      <!-- 2.1 Multi-Modal Ingestion -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="http-badge http-post">POST</span>
+          <span class="endpoint-path">/api/v1/entries</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Content-Type: <code>multipart/form-data</code> | Auth: <code>Bearer &lt;JWT_TOKEN&gt;</code></p>
+        
+        <h4 style="font-size: 0.9rem; font-weight: 600; margin-top: 1rem; color: var(--text-dark);">Form Parameters:</h4>
+        <ul class="param-list">
+          <li><code>type</code>: <code>"text"</code> | <code>"audio"</code> | <code>"image"</code> | <code>"document"</code></li>
+          <li><code>content</code>: Text string (required if <code>type === "text"</code>)</li>
+          <li><code>file</code>: Binary upload (audio webm, image png/jpg, document pdf/docx)</li>
+          <li><code>visibility</code>: <code>"private"</code> | <code>"team"</code> | <code>"public_network"</code></li>
+        </ul>
+
+        <h4 style="font-size: 0.9rem; font-weight: 600; margin-top: 1rem; color: var(--text-dark);">Response (201 Created):</h4>
+        <div class="code-block">
+{
+  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
+  <span class="json-key">"data"</span>: {
+    <span class="json-key">"id"</span>: <span class="json-string">"e89b4f2c-7b2a-4a2e-b6a8-2c9e8d4f1001"</span>,
+    <span class="json-key">"raw_type"</span>: <span class="json-string">"audio"</span>,
+    <span class="json-key">"transcription"</span>: <span class="json-string">"Feeling super energized after a 20 minute morning walk outside!"</span>,
+    <span class="json-key">"primary_domain"</span>: <span class="json-string">"health"</span>,
+    <span class="json-key">"sentiment"</span>: <span class="json-string">"positive"</span>,
+    <span class="json-key">"summary"</span>: <span class="json-string">"Morning 20-min outdoor walk boosted vitality and mood."</span>,
+    <span class="json-key">"tags"</span>: [<span class="json-string">"Morning Walk"</span>, <span class="json-string">"Vitality"</span>, <span class="json-string">"Health"</span>],
+    <span class="json-key">"visibility"</span>: <span class="json-string">"private"</span>,
+    <span class="json-key">"created_at"</span>: <span class="json-string">"2026-04-26T09:14:00Z"</span>
+  }
+}
+        </div>
+      </div>
+
+      <!-- 2.2 Location Weather Greeting -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="http-badge http-get">GET</span>
+          <span class="endpoint-path">/api/v1/weather?lat=37.7749&lon=-122.4194</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Auth: <code>Bearer &lt;JWT_TOKEN&gt;</code></p>
+
+        <h4 style="font-size: 0.9rem; font-weight: 600; margin-top: 1rem; color: var(--text-dark);">Response (200 OK):</h4>
+        <div class="code-block">
+{
+  <span class="json-key">"location"</span>: <span class="json-string">"San Francisco, CA"</span>,
+  <span class="json-key">"temperature_f"</span>: <span class="json-number">72</span>,
+  <span class="json-key">"condition"</span>: <span class="json-string">"Sunny"</span>,
+  <span class="json-key">"greeting"</span>: <span class="json-string">"🌤️ 72°F Sunny in San Francisco — A warm, calm day to capture your logs and reflections."</span>,
+  <span class="json-key">"companion_note"</span>: <span class="json-string">"A bright morning is a wonderful time for a quick walk outside!"</span>
+}
+        </div>
+      </div>
+
+      <!-- 2.3 Executive Team Digest -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="http-badge http-get">GET</span>
+          <span class="endpoint-path">/api/v1/analytics/digest?workspace=team&period=weekly</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Auth: <code>Bearer &lt;JWT_TOKEN&gt;</code></p>
+
+        <h4 style="font-size: 0.9rem; font-weight: 600; margin-top: 1rem; color: var(--text-dark);">Response (200 OK):</h4>
+        <div class="code-block">
+{
+  <span class="json-key">"workspace"</span>: <span class="json-string">"Enterprise Engineering Team"</span>,
+  <span class="json-key">"total_entries"</span>: <span class="json-number">18</span>,
+  <span class="json-key">"top_domain"</span>: <span class="json-string">"Engineering"</span>,
+  <span class="json-key">"domain_breakdown"</span>: {
+    <span class="json-key">"engineering"</span>: <span class="json-number">9</span>,
+    <span class="json-key">"product"</span>: <span class="json-number">4</span>,
+    <span class="json-key">"finance"</span>: <span class="json-number">3</span>,
+    <span class="json-key">"health"</span>: <span class="json-number">2</span>
+  },
+  <span class="json-key">"executive_summary"</span>: <span class="json-string">"Team logged 18 updates this week. Next.js 15 migration completed across core services. 0 major blockers reported."</span>,
+  <span class="json-key">"active_blockers"</span>: []
+}
+        </div>
+      </div>
+
+      <!-- 2.4 Memory-Driven Recommendations -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="http-badge http-get">GET</span>
+          <span class="endpoint-path">/api/v1/recommendations</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Auth: <code>Bearer &lt;JWT_TOKEN&gt;</code></p>
+
+        <h4 style="font-size: 0.9rem; font-weight: 600; margin-top: 1rem; color: var(--text-dark);">Response (200 OK):</h4>
+        <div class="code-block">
+{
+  <span class="json-key">"recommendations"</span>: [
+    {
+      <span class="json-key">"id"</span>: <span class="json-string">"rec_01"</span>,
+      <span class="json-key">"category"</span>: <span class="json-string">"health"</span>,
+      <span class="json-key">"insight"</span>: <span class="json-string">"Historical logs show your energy peaks on days when you record a morning walk before 9:30 AM."</span>,
+      <span class="json-key">"action_recommended"</span>: <span class="json-string">"Schedule a 15-minute outdoor walk tomorrow morning."</span>,
+      <span class="json-key">"confidence_score"</span>: <span class="json-number">0.92</span>
+    },
+    {
+      <span class="json-key">"id"</span>: <span class="json-string">"rec_02"</span>,
+      <span class="json-key">"category"</span>: <span class="json-string">"financial"</span>,
+      <span class="json-key">"insight"</span>: <span class="json-string">"Weekly grocery spending is currently $142 vs your $200 average threshold."</span>,
+      <span class="json-key">"action_recommended"</span>: <span class="json-string">"You're on track for your weekly financial budget!"</span>,
+      <span class="json-key">"confidence_score"</span>: <span class="json-number">0.88</span>
+    }
+  ]
+}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI Service Engine Prompts -->
+    <section style="margin-bottom: 2rem;">
+      <h2 class="section-heading">3. AI Service Engine Prompts</h2>
+
+      <div class="endpoint-card">
+        <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem;">3.1 Domain Categorization Prompt Template</h4>
+        <div class="code-block">
+You are Thinam's Intelligent Personal & Enterprise Life Log Classifier.
+Analyze the following multi-modal input (text, transcribed speech, or OCR content).
+
+Input Content: "{{RAW_CONTENT}}"
+Input Format: "{{RAW_TYPE}}"
+
+Classify this entry accurately into:
+1. Primary Domain: Exactly one of ['personal', 'emotion', 'health', 'financial', 'engineering', 'product']
+2. Sentiment: Exactly one of ['positive', 'neutral', 'reflective', 'anxious']
+3. High-level Summary: One concise sentence summarizing the core experience.
+4. Relevant Tags: 2-4 keywords.
+
+Return valid JSON:
+{
+  "primary_domain": "string",
+  "sentiment": "string",
+  "summary": "string",
+  "tags": ["string"]
+}
+        </div>
+      </div>
+
+      <div class="endpoint-card">
+        <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem;">3.2 Executive Team Digest Prompt Template</h4>
+        <div class="code-block">
+You are Thinam Enterprise Digest Generator.
+Synthesize the following {{TOTAL_COUNT}} team updates logged during {{PERIOD}}.
+
+Logs Array: {{LOGS_JSON}}
+
+Generate:
+1. Executive TL;DR (max 2 sentences for team leads).
+2. Domain Breakdown counts.
+3. Highlighted Team Achievements.
+4. Critical Blockers (if any detected).
+
+Return valid JSON.
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

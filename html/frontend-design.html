@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinam | Frontend Design Specification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root {
+      --bg-app: #FAFAF7;
+      --border-light: #EBEBE6;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --purple-main: #5B4BD8;
+      --purple-light: #F0EEFF;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--bg-app); color: var(--text-dark); line-height: 1.5; }
+
+    .doc-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.5rem;
+    }
+
+    .doc-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .doc-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .nav-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-link-btn {
+      color: var(--purple-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: var(--purple-light);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link-btn:hover {
+      background: #EDE9FE;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .ascii-art {
+      background: #181825;
+      color: #89B4FA;
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.45;
+      border: 1px solid #313244;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .benefit-card {
+      background: white;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .benefit-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--purple-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .benefit-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 800px) {
+      .benefit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body style="display: block; padding: 0;">
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar-top">
+    <div class="brand">
+      <h1 class="brand-title" style="font-size: 1.2rem;">Thinam Frontend Design</h1>
+    </div>
+    <div class="nav-links">
+      <a href="architecture.html" class="nav-link-btn">📐 Architecture Specs</a>
+      <a href="backend-design.html" class="nav-link-btn">⚡ Backend Specs</a>
+      <a href="thinam-mock.html" class="nav-link-btn" style="background: var(--purple-main); color: white;">← Live App Prototype</a>
+    </div>
+  </div>
+
+  <div class="doc-container">
+
+    <!-- Header -->
+    <header class="doc-header">
+      <h1 class="doc-title">Frontend Design & Requirements Specification</h1>
+      <p class="doc-subtitle">Zero-Friction Quick Capture UX, UI Wireframes, Layout Architecture, and Automatic Categorization Flow.</p>
+    </header>
+
+    <!-- 1. Executive Summary & Vision -->
+    <section>
+      <h2 class="section-heading">1. Executive Summary & Vision</h2>
+      <div class="card">
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+          <strong>Thinam</strong> (தினமும் - Daily) is a zero-friction, AI-powered personal daily capture and intelligence application ("Pulse - your daily intelligence"). It provides a clean, elegant light-mode workspace where users can capture raw daily entries through <strong>Text, Files/Documents, Images, and Audio</strong> (video is explicitly excluded).
+        </p>
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.75rem;">
+          Thinam <strong>automatically categorizes</strong> entries across core life dimensions (<strong>Personal Thoughts, Emotion & Mood, Health & Wellness, and Finance</strong>) using AI. Users do not need to manually click category buttons next to the text area—the AI engine parses speech, text, OCR image data, and document content to classify inputs instantly in the background.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. UI Layout Architecture -->
+    <section>
+      <h2 class="section-heading">2. UI Layout Architecture (Zero-Friction Quick Capture)</h2>
+      <div class="card">
+        <div class="ascii-art">
++---------------------------------------------------------------------------------------+
+| THINAM                 | Today                                         [🌤️ 72°F Sunny] |
+| your daily intelligence| Sunday, April 26, 2026                                        |
+|                        |                                                              |
+| • Today (Active)       | +----------------------------------------------------------+ |
+| • All entries          | | QUICK CAPTURE                        ✨ Auto-Categorizing | |
+| • Insights             | | What did you see, learn, or think about today...         | |
+|                        | |                                                          | |
+| CATEGORIES             | | [🎙️ Voice] [🖼️ Image] [📁 Document]                [Add] | |
+| • Personal thoughts    | +----------------------------------------------------------+ |
+| • Emotion & Mood       |                                                              |
+| • Health & Wellness    | +-----------+ +---------------+ +---------------+ +----------+ |
+| • Finance              | | This week | | Top category  | | Spent this wk| | FutureRec| |
+|                        | |   18      | | Health & Well| |    $142       | |   4      | |
+|                        | | entries   | | 9 this week | | vs $200 avg   | | recs     | |
+|                        | +-----------+ +---------------+ +---------------+ +----------+ |
+|                        |                                                              |
+| [7 day streak]         | Today's entries                                              |
+| keep going!            | • HEALTH & WELLNESS - Morning walk voice memo                |
+|                        | • FINANCE - Grocery receipt snapshot ($45.20)               |
+|                        | • PERSONAL THOUGHT - Daily reflection                        |
++---------------------------------------------------------------------------------------+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Key UX Benefits -->
+    <section style="margin-bottom: 2rem;">
+      <h2 class="section-heading">3. Key UX Benefits of Zero-Friction Capture</h2>
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-num">01</div>
+          <h3 class="benefit-title">No Manual Category Buttons</h3>
+          <p class="benefit-desc">The user doesn't need to stop and think <em>"Which category does this fit under?"</em>. The input box stays clean and simple.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-num">02</div>
+          <h3 class="benefit-title">Instant AI Auto-Tagging</h3>
+          <p class="benefit-desc">The AI engine classifies entries upon submission (e.g. <em>"morning walk"</em> ➔ Health; <em>"grocery receipt $45"</em> ➔ Finance).</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-num">03</div>
+          <h3 class="benefit-title">Seamless Sidebar Filtering</h3>
+          <p class="benefit-desc">Users can filter and explore past entries effortlessly by category in the left sidebar navigation.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
